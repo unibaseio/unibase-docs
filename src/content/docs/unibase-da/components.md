@@ -86,7 +86,7 @@ The network has no central orchestrator — all coordination is **on-chain state
 | **Storage** | Pulls assigned shards, registers replicas on-chain with proofs, submits availability proofs each epoch. Stake-backed. |
 | **Validator** | Independently re-verifies proofs and drives the fraud-proof game (challenge → settle). One honest validator secures the system. |
 | **Gateway** | Read-only indexer + HTTP API mirroring chain state (files, pieces, replicas, nodes) for fast SDK/UI queries. |
-| **Hub** | Lightweight gateway for app integrations (e.g. Membase memory). |
+| **Hub** | Lightweight gateway for app integrations. |
 
 ***
 
@@ -103,7 +103,6 @@ The network has no central orchestrator — all coordination is **on-chain state
 
 Unibase DA is the **verifiable storage substrate** beneath the stack:
 
-* **Membase** persists agent memory on DA for tamper-evident, on-chain-verifiable recall.
 * **Verifiable Storage** ([next page](/unibase-da/unibase-storage/)) — the positioning: verifiability as a programmable primitive, an overlay over any storage backend, not a byte-owner.
 
 > A high-throughput DA layer where availability is a **provable on-chain fact**, not a committee's promise.

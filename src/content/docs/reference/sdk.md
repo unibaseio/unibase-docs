@@ -2,46 +2,11 @@
 title: "SDK"
 ---
 
-### Membase
+### Memory
 
-| SDK | Package | Language |
-|-----|---------|----------|
-| Python | [`unibaseio-membase`](https://pypi.org/project/unibaseio-membase/) | Python ≥3.10 |
-| TypeScript | [`@unibaseio/membase`](https://www.npmjs.com/package/@unibaseio/membase) | Node ≥18, Deno, Bun |
-| Command line | [`@unibaseio/membase-cli`](https://www.npmjs.com/package/@unibaseio/membase-cli) | the `membase` command, Node ≥18.3 |
-| MCP | hosted endpoint, or `membase --local mcp` | any MCP client |
-
-**Install:**
-```bash
-pip install unibaseio-membase              # hosted; needs MEMBASE_API_KEY
-pip install 'unibaseio-membase[local]'     # local engine; Python 3.12 or 3.13
-npm install @unibaseio/membase
-npm install -g @unibaseio/membase-cli
-```
-
-```python
-from membase import Membase
-
-m = Membase()
-m.memories.add("We picked Postgres for the ledger service.", container="Engineering")
-m.ask("Which database did we choose for the ledger?")
-```
-
-Source: [github.com/unibaseio/membase](https://github.com/unibaseio/membase). Full method,
-REST and MCP reference: [docs.membase.ai](https://docs.membase.ai).
-
-> `local` is the only extra. It pulls in `unibaseio-membase-core`, the compiled memory engine,
-> which supports **Python 3.12 and 3.13 only** — the hosted client alone runs on 3.10+.
-
-> **This is not the same SDK as the [Membase](https://docs.membase.com/) section of these docs.** That
-> section documents the protocol SDK — wallet identity, domains, cooperation, settlement — which
-> is a separate codebase (`unibaseio/membase-protocol`, private) and is not published. The
-> packages above are the shipping product: one hosted memory with containers, documents and MCP.
-> They share a name and nothing else; `create_domain`, `Wallet` and `unibase_membase` do not
-> exist in them.
-
-> Legacy 1.x (`membase-js`) is frozen. Note that `membase` on PyPI and `membase` / `@membase` on
-> npm belong to unrelated parties — the Unibase packages are the `unibaseio` ones above.
+For memory, see **[docs.membase.com](https://docs.membase.com)** — one memory across ChatGPT,
+Claude and your own agents, with containers, documents, REST and MCP. It is a separate product
+with its own packages, accounts and billing.
 
 ### AIP
 
