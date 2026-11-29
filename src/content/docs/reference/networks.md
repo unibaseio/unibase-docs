@@ -6,7 +6,6 @@ title: "Networks"
 
 | Module | Networks | Status |
 |--------|----------|--------|
-| Membase | BNB Mainnet, BNB Testnet, OPBNB Testnet, OP Sepolia | ✅ Live |
 | AIP | BNB Mainnet, BNB Testnet, OPBNB Testnet, OP Sepolia | ✅ Live |
 | Unibase Pay | BSC Mainnet, BSC Testnet | ✅ Live |
 | Unibase DA | Base Sepolia | ✅ Live (testnet) |

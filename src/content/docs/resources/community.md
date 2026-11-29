@@ -19,6 +19,6 @@ title: "Community"
 
 ### Report Issues
 
-* **Membase**: [github.com/unibaseio/membase/issues](https://github.com/unibaseio/membase/issues)
+* **Memory**: [docs.membase.com](https://docs.membase.com) — a separate product with its own tracker.
 * **AIP**: [aip-go-sdk](https://github.com/unibaseio/aip-go-sdk/issues) · [unibase-aip-sdk](https://github.com/unibaseio/unibase-aip-sdk/issues)
 * **Unibase DA**: [github.com/unibaseio/unibase-da-sdk/issues](https://github.com/unibaseio/unibase-da-sdk/issues)

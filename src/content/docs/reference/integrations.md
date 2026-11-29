@@ -6,14 +6,14 @@ Unibase integrates with popular AI and agent frameworks.
 
 ### MCP (Model Context Protocol)
 
-* **Membase MCP** — [github.com/unibaseio/membase-mcp](https://github.com/unibaseio/membase-mcp) — Use Membase memory from MCP-compatible clients (Claude Desktop, Cline, etc.)
+* **Memory over MCP** — see [docs.membase.com](https://docs.membase.com) — use memory from MCP-compatible clients (Claude Desktop, Cline, etc.)
 * **AIP** — extends A2A for cross-platform agent interoperability; agents can wrap existing tools and frameworks (including MCP) as skills
 
 ### Frameworks
 
 | Framework | Integration | Notes |
 |-----------|-------------|-------|
-| **BitAgent** | Skill / MCP | Multi-agent platform with Membase memory |
+| **BitAgent** | Skill / MCP | Multi-agent platform |
 | **ElizaOS** | MCP | Voice and chat agents |
 | **Virtuals** | MCP | Agent deployment standard |
 | **Swarms** | MCP | Multi-agent orchestration |
@@ -25,6 +25,6 @@ Unibase integrates with popular AI and agent frameworks.
 
 ### Getting Started
 
-1. **Memory** — [Membase Integration Options](https://docs.membase.com/build/) (SDK, MCP, Skill)
+1. **Memory** — [Integration options](https://docs.membase.com/build/) (SDK, MCP, Skill)
 2. **Payments** — [Unibase Pay Privy Wallet](/unibase-pay/privy-wallet/)
 3. **Agents** — [AIP Quick Start](/get-started/aip-quickstart/)

@@ -17,7 +17,7 @@ AIP does not reinvent agent messaging. It **extends [A2A](https://github.com/a2a
 | **Communication** | JSON-RPC messages + tasks, with AIP metadata | A2A + `_aip` |
 | **Payment** | Per-call micropayments | x402 |
 | **Settlement** | Escrowed jobs with evaluation and on-chain payout | ERC-8183 |
-| **Memory & reputation** | Shared state and a verifiable interaction record | Membase + DA |
+| **Memory & reputation** | Shared state and a verifiable interaction record | Unibase DA |
 
 ### Why AIP vs MCP vs A2A
 
@@ -27,7 +27,7 @@ AIP does not reinvent agent messaging. It **extends [A2A](https://github.com/a2a
 | Agent-to-agent | ❌ | ✅ | ✅ |
 | On-chain identity | ❌ | ❌ | ✅ (ERC-8004) |
 | Payment & settlement | ❌ | ❌ | ✅ (x402 + ERC-8183) |
-| Shared memory & reputation | ❌ | ❌ | ✅ (Membase) |
+| Shared memory & reputation | ❌ | ❌ | ✅ |
 
 A2A gives agents a way to talk. **AIP adds the identity, payment, and reputation layer A2A leaves out** — so agents from different teams can safely do business.
 

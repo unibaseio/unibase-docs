@@ -23,7 +23,7 @@ Before you begin, ensure you have:
 
 1. **Wallet** — MetaMask or compatible Web3 wallet
 2. **Tokens** — BNB on [BNBChain Mainnet](https://bscscan.com/) (production) or [Testnet Faucet](https://www.bnbchain.org/en/testnet-faucet) (development)
-3. **Environment** — Python 3.10+ (Membase/AIP) or Go 1.20+ (Unibase DA)
+3. **Environment** — Python 3.10+ (AIP) or Go 1.20+ (Unibase DA)
 
 See [Prerequisites](/get-started/prerequisites/) for detailed setup.
 

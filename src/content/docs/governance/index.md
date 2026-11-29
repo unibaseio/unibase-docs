@@ -33,7 +33,7 @@ The path is deliberately boring: **lock UB → get vUB voting power → signal o
 
 * **Your data.** Governance cannot read, move, or delete anything stored on Unibase DA, and cannot touch keys or encrypted memory.
 * **Individual balances.** There is no function to mint, seize, or freeze a specific holder's UB or vUB.
-* **Application-layer products.** Membase, AIP, and Unibase Pay are not governed by this system today.
+* **Application-layer products.** AIP and Unibase Pay are not governed by this system today.
 
 ***
 

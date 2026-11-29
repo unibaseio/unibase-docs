@@ -42,7 +42,7 @@ encoding**. You keep your storage economics; DA adds trust.
 ### 🔑 What you can build on it
 
 * **Verifiable agent memory** — tamper-evident, on-chain-verifiable recall for AI agents.
-  This is the wedge, delivered through **[Membase](https://docs.membase.com/)** (memory SDK/MCP built on DA).
+  Agent memory is the wedge.
 * **Proof-of-Availability for on-chain reputation** — a data-availability layer for the
   **ERC-8004** agent-reputation/identity ecosystem (evidence that a claim's backing data
   is actually retrievable).
@@ -85,6 +85,6 @@ Unibase DA is the **verifiability layer for AI memory and data**:
 * ✅ Proofs of untampered, available, auditable data — enforced on-chain (ZK + Honest-One)
 * ✅ An **overlay** over any storage backend — trust added, not bytes owned
 * ✅ Composable: availability is a first-class on-chain fact contracts can consume
-* ✅ Powers verifiable agent memory (Membase), 8004 availability, dataset/model provenance, and AI-artifact DA
+* ✅ Powers verifiable agent memory, 8004 availability, dataset/model provenance, and AI-artifact DA
 
 > The goal isn't cheaper storage — it's **memory you can prove, own, and compose**.

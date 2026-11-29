@@ -8,7 +8,7 @@ Central reference for SDKs, APIs, and tools.
 
 | Resource | Description |
 |----------|-------------|
-| [SDK](/reference/sdk/) | Membase, AIP, Unibase DA SDK links and usage |
+| [SDK](/reference/sdk/) | AIP and Unibase DA SDK links and usage |
 | [Integrations](/reference/integrations/) | MCP, BitAgent, ElizaOS, Virtuals, Swarms |
 | [Hub](/reference/hub/) | Memory Hub — upload, download, sync |
 | [API Reference](/reference/api-reference/) | Consolidated API endpoints |
