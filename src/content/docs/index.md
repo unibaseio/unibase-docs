@@ -34,7 +34,7 @@ See [Status & Maturity](/overview/status/) for per-module status (live / testnet
 
 | Problem | Unibase Solution |
 |---------|------------------|
-| No long-term memory | Membase — persistent, verifiable storage |
+| No long-term memory | [Membase](https://membase.com) — a separate memory product |
 | Isolated agents | AIP — cross-platform identity & interoperability |
 | Data sovereignty | Decentralized storage, on-chain verification |
 
@@ -42,10 +42,10 @@ See [Status & Maturity](/overview/status/) for per-module status (live / testnet
 
 | Module | One-line |
 |--------|----------|
-| **Membase** | Agent memory & collaboration SDK — wallet-owned encrypted memory, on-device recall, agent-direct cooperation, on-chain settlement. SDK / MCP / skill. |
 | **AIP Protocol** | Agent interoperability — identity, permissioning, shared memory. ERC-8004 & x402. |
 | **Unibase Pay** | x402 on BNB Chain — agents search, pay, access. Privy wallet, micropayments. |
 | **Unibase DA** | Data availability — erasure-coded, ZK-verified, honest-one fraud proofs, EB+ capacity. |
-| **Membase Extension** | Chrome extension — capture, organize & reuse ChatGPT/Claude/Gemini chats. Encrypted, owned, verifiable. |
 
-> **Two things share the Membase name, and they are not the same stack.** The **Membase** module above is this protocol's memory layer: wallet identity, signed writes, on-chain settlement. **Membase at [membase.com](https://membase.com)** is a separate hosted product — its own accounts, its own infrastructure, sign-in with email or Google, paid by card — and it is documented at [docs.membase.com](https://docs.membase.com). The Chrome extension listed above belongs to that product. (It was formerly called Unibase Memory.)
+> Memory is **[Membase](https://membase.com)**, a separate product with its own accounts and
+> billing, documented at [docs.membase.com](https://docs.membase.com). The Chrome extension
+> above belongs to it.
