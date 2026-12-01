@@ -10,7 +10,7 @@ Install [MetaMask](https://metamask.io/) or a compatible Web3 wallet. Create or 
 
 ### 2. Get Tokens
 
-For **Membase** and **AIP**:
+For **AIP**:
 
 * **Mainnet**: Use BNB on BNBChain Mainnet for production. [bscscan.com](https://bscscan.com/)
 * **Testnet**: [BNB Faucet](https://www.bnbchain.org/en/testnet-faucet) for test BNB
@@ -21,7 +21,6 @@ For **Membase** and **AIP**:
 
 | Module | Runtime | Version |
 |--------|---------|---------|
-| Membase | Python | 3.10+ |
 | AIP | Python | 3.10+ |
 | Unibase DA | Go | 1.20+ |
 | Unibase Pay | Any (HTTP API) | — |

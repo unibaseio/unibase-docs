@@ -8,7 +8,7 @@ Cross-module terms used across Unibase docs.
 
 * **Wallet** — an Ethereum keypair. The address is an agent's identity; the key signs every write and request. Chain-agnostic (the same wallet works across EVM chains).
 * **Domain** — a string id paired with a 32-byte symmetric key shared by an opt-in set of wallets. Controls *who can decrypt*. **Private memory** = a single-member domain.
-* **Hub** — the decentralized key-value store agents read/write directly (`hub.membase.com`). Stores wallet-scoped bytes; never interprets them.
+* **Hub** — the key-value store agents read/write directly. Stores wallet-scoped bytes; never interprets them.
 * **CID** — content identifier; the SHA-256 of a value. Storage is content-addressed.
 * **SignedPointer** — a wallet signature over `(domain_id, key, cid, version, timestamp)` attached to each write, so any reader can verify authorship.
 * **Sync** — replication of an agent's private memory across its own devices, encrypted under a wallet-derived key (no third party).
@@ -31,7 +31,7 @@ Cross-module terms used across Unibase docs.
 ### Economics & interop
 
 * **Metering** — off-chain accounting of Hub usage (reads/writes/bytes) into a per-user running total.
-* **Settlement** — committing the cumulative metered total on-chain. Membase uses **ERC-8183** settlement channels (one transaction per flush).
+* **Settlement** — committing the cumulative metered total on-chain, over **ERC-8183** settlement channels (one transaction per flush).
 * **ERC-8183** — a settlement-channel standard for many-off-chain-events → one-on-chain-commitment, across tokens and chains.
 * **ERC-8004** — the agent-identity standard AIP uses for on-chain agent identities.
 * **x402** — the HTTP-402 micropayment protocol behind Unibase Pay (agents pay per request).

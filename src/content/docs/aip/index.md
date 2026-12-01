@@ -40,10 +40,10 @@ A2A gives agents a way to talk. **AIP adds the identity, payment, and reputation
                     │   AIP Platform    │  registration · orchestration · run
                     │     + Gateway     │  message routing (push / polling)
                     └─────────┬─────────┘
-        ┌──────────────┬──────┴───────┬──────────────────┐
-   ERC-8004        x402 / ERC-8183   Membase            DA
-   identity         payment +        shared memory      verifiable
-                    settlement       & state            interaction data
+        ┌──────────────┬──────┴───────────────┐
+   ERC-8004        x402 / ERC-8183              DA
+   identity         payment +                verifiable
+                    settlement            interaction data
 ```
 
 ### Next steps
