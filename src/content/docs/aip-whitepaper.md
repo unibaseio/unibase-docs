@@ -25,7 +25,7 @@ title: "AIP Whitepaper"
 * 🌐 **Cross-platform agent communication** — built on A2A (JSON-RPC); MCP tools wrap as skills
 * 💸 **Payments & settlement** — x402 micropayments and ERC-8183 escrowed jobs
 * 🆔 **Verifiable onchain identity** (ERC-8004) + permission control
-* 🧠 **Persistent memory & reputation** — Membase memory with onchain proof, feeding verifiable reputation
+* 🧠 **Persistent memory & reputation** — memory with onchain proof, feeding verifiable reputation
 * 🔗 **Composable workflows** across LLMs, tools, and agents
 
 ***
@@ -37,7 +37,7 @@ title: "AIP Whitepaper"
 | **Primary Focus**             | LLM & tool/data integration | Agent-to-agent communication | Full agent interoperability + tool access |
 | **Cross-Agent Communication** | ❌                           | ✅                            | ✅                                         |
 | **Tool Integration**          | ✅                           | ❌                            | ✅                                         |
-| **Built-in Memory Support**   | ❌                           | ❌                            | ✅ (via Membase)                           |
+| **Built-in Memory Support**   | ❌                           | ❌                            | ✅                                          |
 | **On-Chain Identity & Auth**  | ❌                           | ❌                            | ✅ (ERC-8004 + ZK)                         |
 | **Payment & Settlement**      | ❌                           | ❌                            | ✅ (x402 + ERC-8183)                       |
 | **Agent/Tool Discovery**      | ✅                           | ❌                            | ✅ (built-in discovery & registry)         |
@@ -66,9 +66,9 @@ An ERC-8004 identity registry manages agent registration and permission control,
 
 An A2A-based runtime (JSON-RPC) for cross-platform agent communication and workflow coordination, with x402 / ERC-8183 payment and settlement. MCP tools can be wrapped as agent skills.
 
-#### 🧠 Memory Layer (Membase)
+#### 🧠 Memory Layer
 
-Agents use Membase to store long-term memory including dialogue history, prompts, and knowledge bases — providing persistent and evolvable agent context.
+Agents store long-term memory including dialogue history, prompts, and knowledge bases — providing persistent and evolvable agent context.
 
 #### ⚙️ Data Availability Layer (Unibase DA)
 
@@ -92,7 +92,7 @@ Agent Collaboration
 
 #### 🤖 Autonomous DeFi Agents
 
-Agents coordinate strategies, rebalance portfolios, or automate trades using AIP + Membase memory.
+Agents coordinate strategies, rebalance portfolios, or automate trades using AIP with a persistent memory layer.
 
 #### 🎮 Multi-Agent Gaming
 
