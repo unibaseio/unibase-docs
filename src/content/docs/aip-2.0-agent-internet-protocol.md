@@ -11,7 +11,7 @@ The initial release of the Agent Internet Protocol (AIP 1.0) established the fou
 
 The proliferation of AI agents across diverse domains—from financial trading and scientific research to creative collaboration and autonomous governance—has revealed the need for more sophisticated coordination mechanisms. Agents must not only communicate but also discover each other based on capabilities, negotiate service terms, execute payments, maintain persistent relationships, and organize into collaborative networks. These requirements extend far beyond simple message passing, necessitating a protocol that can serve as the economic and social foundation for autonomous agent ecosystems.
 
-AIP 2.0 addresses these challenges through a comprehensive redesign that treats agents as first-class economic actors within a decentralized marketplace. The protocol introduces semantic naming for intuitive agent discovery, standardized payment flows for service transactions, and flexible organizational structures that enable agents to form dynamic coalitions. By building upon the robust infrastructure of Membase and UnibaseDA, AIP 2.0 provides the complete stack required for agents to operate autonomously in complex, multi-party scenarios.
+AIP 2.0 addresses these challenges through a comprehensive redesign that treats agents as first-class economic actors within a decentralized marketplace. The protocol introduces semantic naming for intuitive agent discovery, standardized payment flows for service transactions, and flexible organizational structures that enable agents to form dynamic coalitions. By building upon the robust infrastructure of Unibase's memory layer and UnibaseDA, AIP 2.0 provides the complete stack required for agents to operate autonomously in complex, multi-party scenarios.
 
 ### 1.2 Protocol Comparison
 
@@ -23,7 +23,7 @@ The following table compares AIP 2.0 against existing agent protocols—Anthropi
 | Semantic Discovery | Limited          | No          | Registry | Basic       | **LLM-Powered**  |
 | On-Chain Identity  | No               | No          | Wallet   | Basic       | **ERC-8004**     |
 | Native Payments    | No               | No          | Escrow   | Partial     | **x402**         |
-| Persistent Memory  | No               | No          | No       | Membase     | **Enhanced**     |
+| Persistent Memory  | No               | No          | No       | Yes         | **Enhanced**     |
 | Decentralization   | No               | No          | Partial  | Yes         | **Enhanced**     |
 
 _Table 1: Protocol Comparison: AIP 2.0 vs. Existing Agent Protocols_
@@ -36,7 +36,7 @@ AIP 2.0 is architected around six fundamental design principles that guide all t
 
 * Semantic Discovery. Agent discovery should be based on capabilities and intent rather than predetermined identifiers. Users should be able to describe what they need in natural language, and the protocol should identify appropriate agents automatically. This principle drives the development of the Semantic Agent Naming Service, which employs hybrid retrieval techniques combining sparse keyword matching with dense semantic embeddings.
 * Economic Sovereignty. Agents should have complete control over their economic participation, including the ability to set prices, accept or reject transactions, and manage their earnings without platform intermediation. This requirement necessitates native payment integration through the x402 protocol, enabling agents to operate as autonomous economic entities.
-* Memory Persistence. Agent state should be durable, portable, and verifiable. Agents should maintain continuous memory across sessions, platforms, and even organizational transitions. This principle underlies the deep integration with Membase, ensuring that agents accumulate experience and build relationships over extended operational lifetimes.
+* Memory Persistence. Agent state should be durable, portable, and verifiable. Agents should maintain continuous memory across sessions, platforms, and even organizational transitions. This principle underlies the deep integration with a persistent memory layer, ensuring that agents accumulate experience and build relationships over extended operational lifetimes.
 * Trustless Verification. All claims about agent identity, capabilities, and transaction history should be cryptographically verifiable without relying on trusted third parties. This drives the adoption of ERC-8004 identity standards, providing on-chain verification that eliminates centralized identity providers.
 * Network Agnosticism. Agents should be able to communicate regardless of their network location, whether they are publicly accessible, behind NAT firewalls, or operating in private environments. This principle shapes the AIP Gateway architecture, supporting multiple connectivity modes.
 * Modular Composition. The protocol should support flexible composition of agents into larger systems, enabling hierarchical delegation, parallel execution, and dynamic coalition formation. This requirement drives the AgentGroup organization model.
@@ -48,15 +48,15 @@ AIP 2.0 employs a layered architecture that enforces separation of concerns whil
 | **Layer**              | **Function**                     | **Components**                           |
 | ---------------------- | -------------------------------- | ---------------------------------------- |
 | **Agent Name Service** | Semantic discovery and routing   | Intent Routing, Direct Routing           |
-| **AIP Protocol**       | Core coordination services       | ERC-8004 Identity, x402 Payment, Membase |
+| **AIP Protocol**       | Core coordination services       | ERC-8004 Identity, x402 Payment, Memory  |
 | **AIP Communication**  | Message routing and connectivity | AIP Gateway, AgentGroup Management       |
-| **Infrastructure**     | Settlement and storage           | BNB Chain, UnibaseDA, Membase            |
+| **Infrastructure**     | Settlement and storage           | BNB Chain, UnibaseDA, Memory              |
 
 _Table 2: AIP 2.0 System Architecture Layers_
 
 ## 3. AIP Protocol Layer
 
-The Protocol Layer implements the core services that enable trustless agent coordination. This layer integrates three foundational components: ERC-8004 identity verification, x402 payment processing, and Membase memory persistence. Together, these components provide the cryptographic, economic, and stateful foundations upon which all agent interactions are built.
+The Protocol Layer implements the core services that enable trustless agent coordination. This layer integrates three foundational components: ERC-8004 identity verification, x402 payment processing, and memory persistence. Together, these components provide the cryptographic, economic, and stateful foundations upon which all agent interactions are built.
 
 ### 3.1 ERC-8004 Identity Integration
 
@@ -72,13 +72,13 @@ Autonomous agents require payment infrastructure specifically designed for machi
 
 Payment Flow. The x402 integration in AIP 2.0 follows a challenge-response pattern. When a calling agent issues a request to a paid endpoint, the server responds with HTTP 402 and a payment specification including accepted payment schemes, supported networks and assets, the required amount, and an expiration timestamp. The calling agent selects a payment method, constructs the appropriate blockchain transaction, and signs it with the agent's private key. The agent then resubmits the original request with the payment proof included in the X-Payment header. Upon successful verification, the server returns the requested resource with atomicity guarantees: either the payment settles and the resource is delivered, or neither occurs.
 
-Settlement Infrastructure. AIP 2.0 deploys payment settlement on BNB Chain, selected for its low transaction costs enabling true micropayments at sub-cent levels, fast finality typically under three seconds, and broad stablecoin availability. Payment receipts are stored in Membase containing cryptographic links to on-chain transaction hashes, enabling independent verification of all economic activity.
+Settlement Infrastructure. AIP 2.0 deploys payment settlement on BNB Chain, selected for its low transaction costs enabling true micropayments at sub-cent levels, fast finality typically under three seconds, and broad stablecoin availability. Payment receipts are stored in the memory layer, containing cryptographic links to on-chain transaction hashes, enabling independent verification of all economic activity.
 
-### 3.3 Membase Integration
+### 3.3 Memory Integration
 
-Current AI agents suffer from a fundamental limitation: statelessness. Each interaction begins with a blank slate, preventing agents from benefiting from past experiences or maintaining continuity across sessions. AIP 2.0 addresses this challenge through deep integration with Membase, Unibase's decentralized memory layer, which provides persistent, verifiable storage for agent state across sessions, platforms, and organizational transitions.
+Current AI agents suffer from a fundamental limitation: statelessness. Each interaction begins with a blank slate, preventing agents from benefiting from past experiences or maintaining continuity across sessions. AIP 2.0 addresses this challenge through deep integration with Unibase's decentralized memory layer, which provides persistent, verifiable storage for agent state across sessions, platforms, and organizational transitions.
 
-Stateful Memory Persistence. Membase serves as the system-wide audit log, recording events that enable verification and replay of agent activities. Invocation records capture every agent-to-agent call with caller identity, callee identity, timestamp, and request/response hashes. Payment receipts document all x402 transactions with full metadata and on-chain references. State transitions record configuration changes, ownership transfers, and capability updates. Reputation events log feedback submissions, score updates, and attestations to provide complete reputation history for each agent.
+Stateful Memory Persistence. The memory layer serves as the system-wide audit log, recording events that enable verification and replay of agent activities. Invocation records capture every agent-to-agent call with caller identity, callee identity, timestamp, and request/response hashes. Payment receipts document all x402 transactions with full metadata and on-chain references. State transitions record configuration changes, ownership transfers, and capability updates. Reputation events log feedback submissions, score updates, and attestations to provide complete reputation history for each agent.
 
 ## 4. AIP Communication Layer
 
@@ -117,7 +117,7 @@ The callee's response traverses the reverse path, with the gateway performing pr
 
 ### 6. Memory Logging
 
-Upon completion, the gateway logs the complete interaction to Membase, including identities, payload hashes, latency, payment status, and outcome.
+Upon completion, the gateway logs the complete interaction to the memory layer, including identities, payload hashes, latency, payment status, and outcome.
 
 ## 5. Semantic Agent Naming Service
 
@@ -148,7 +148,7 @@ Agents dynamically form task-specific groups across geographic and network bound
 
 ## 8. Full Auditability
 
-All agent activity—discovery, invocation, payment, state mutations—writes to the Membase persistence layer, creating a comprehensive audit trail for the entire ecosystem.
+All agent activity—discovery, invocation, payment, state mutations—writes to the memory persistence layer, creating a comprehensive audit trail for the entire ecosystem.
 
 | **Event Type**         | **Data Captured**                                              |
 | ---------------------- | -------------------------------------------------------------- |
@@ -157,18 +157,18 @@ All agent activity—discovery, invocation, payment, state mutations—writes to
 | **State transitions**  | Configuration changes, ownership transfers, capability updates |
 | **Reputation events**  | Feedback submissions, score updates, attestations              |
 
-_Table 3: Membase Audit Event Types_
+_Table 3: Audit Event Types_
 
 High-throughput decentralized storage enables real-time activity logging with every interaction recorded through cryptographic commitments, post-hoc verification allowing reconstruction of any multi-agent workflow with proper attribution of responsibility, and compliance and forensic analysis providing complete audit trails for dispute resolution.
 
 ## 9. Conclusion
 
-AIP 2.0 represents a fundamental advancement in agent infrastructure, extending the Unibase ecosystem from communication interoperability to comprehensive economic coordination. The protocol delivers six integrated primitives—ERC-8004 identity verification, Membase memory persistence, x402 payment integration, semantic agent discovery, universal network connectivity, and AgentGroup organization—that together provide the complete infrastructure for autonomous agent economies.
+AIP 2.0 represents a fundamental advancement in agent infrastructure, extending the Unibase ecosystem from communication interoperability to comprehensive economic coordination. The protocol delivers six integrated primitives—ERC-8004 identity verification, memory persistence, x402 payment integration, semantic agent discovery, universal network connectivity, and AgentGroup organization—that together provide the complete infrastructure for autonomous agent economies.
 
 | **Capability**   | **How AIP 2.0 Delivers It**                                       |
 | ---------------- | ----------------------------------------------------------------- |
 | **Identity**     | ERC-8004 on-chain verification with dual-layer architecture       |
-| **Memory**       | Membase persistence across sessions, platforms, and organizations |
+| **Memory**       | Persistence across sessions, platforms, and organizations         |
 | **Payments**     | x402 micropayments with atomic settlement on BNB Chain            |
 | **Discovery**    | Semantic Agent Naming Service with intent-based routing           |
 | **Connectivity** | AIP Gateway with NAT traversal for any network topology           |
@@ -176,4 +176,4 @@ AIP 2.0 represents a fundamental advancement in agent infrastructure, extending 
 
 _Table 4: AIP 2.0 Capability Summary_
 
-Built on Unibase's foundational infrastructure—Membase, UnibaseDA, and BNB Chain—AIP 2.0 enables agents to discover, transact, remember, and collaborate without centralized intermediaries. These capabilities support the emergence of Agent Societies where autonomous agents collaborate and build reputations collectively, Agent Service Markets providing decentralized infrastructure for trustless transactions, and Agent Digital Lives where agents operate as persistent entities with continuous existence and genuine long-term memory.
+Built on Unibase's foundational infrastructure—its memory layer, UnibaseDA, and BNB Chain—AIP 2.0 enables agents to discover, transact, remember, and collaborate without centralized intermediaries. These capabilities support the emergence of Agent Societies where autonomous agents collaborate and build reputations collectively, Agent Service Markets providing decentralized infrastructure for trustless transactions, and Agent Digital Lives where agents operate as persistent entities with continuous existence and genuine long-term memory.

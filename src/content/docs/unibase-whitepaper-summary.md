@@ -38,7 +38,7 @@ Unibase aims to build the foundational infrastructure for the Open Agent Interne
 
 Unibase consists of three tightly integrated modules:
 
-* **Membase**: Decentralized memory layer for secure, scalable, long-term AI memory
+* **Memory Layer**: Decentralized memory for secure, scalable, long-term AI memory
 * **AIP Protocol**: A2A-based agent interoperability with on-chain identity (ERC-8004) and payments (x402 / ERC-8183)
 * **Unibase DA**: High-throughput, zk-verified data availability for real-time AI access
 
@@ -48,7 +48,7 @@ Unibase consists of three tightly integrated modules:
 
 Unibase consists of three core components:
 
-#### 4.1 Membase (AI Memory Layer)
+#### 4.1 Memory Layer
 
 * Decentralized long-term memory storage for agents
 * Supports structured and unstructured data (e.g. prompts, vectors, context)
@@ -74,11 +74,11 @@ Unibase consists of three core components:
 
 #### 5.1 Business Model
 
-Unibase monetizes verifiable AI memory & interoperability: usage-based fees for Membase (write/read/ZK proofs/storage), AIP bandwidth, and x402 machine payments, plus BitAgent listing/add-ons.
+Unibase monetizes verifiable AI memory & interoperability: usage-based fees for memory (write/read/ZK proofs/storage), AIP bandwidth, and x402 machine payments, plus BitAgent listing/add-ons.
 
 #### 5.2 Revenue Streams
 
-* Membase: per-MB writes, per-1k reads, per-proof ZK, storage rent (hot/archive)
+* Memory: per-MB writes, per-1k reads, per-proof ZK, storage rent (hot/archive)
 * AIP: cross-agent messages & cross-domain bridging (per event)
 * x402 payments: per-transaction micro-fee (per transfer / batch settlement / on-chain receipt)
 * BitAgent: listing fee + low % marketplace take + memory add-ons
@@ -86,7 +86,7 @@ Unibase monetizes verifiable AI memory & interoperability: usage-based fees for 
 #### 5.3 Token Utility
 
 1. **Protocol Fees**\
-   Used for agent deployment, memory storage (Membase), and AIP protocol usage.
+   Used for agent deployment, memory storage, and AIP protocol usage.
 2. **Governance (veUB)**\
    Lock UB to participate in protocol governance and reward allocation decisions.
 3. **Agent Staking**\
