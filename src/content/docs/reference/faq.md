@@ -7,6 +7,9 @@ title: "FAQ"
 **What is Unibase?**  
 Unibase is the open memory layer for AI agents. It gives them long-term memory, an on-chain identity they can prove, and cross-platform interoperability.
 
+**Is Membase part of Unibase?**  
+No — [Membase](https://membase.com) is a separate product. It is a hosted memory layer for people and AI agents, with a web app, a browser extension and developer SDKs. **It is paid by card and uses no tokens**, it has its own accounts and its own infrastructure, and it is documented at [docs.membase.com](https://docs.membase.com). Nothing on this site is required to use it.
+
 **What chains are supported?**  
 See [Supported Networks](/reference/networks/). BNBChain Mainnet, BNBChain Testnet, OPBNB Testnet, and OP Sepolia are live for AIP. Unibase Pay serves BNB Smart Chain, Base, Polygon and Arbitrum One, plus the BSC and Base Sepolia testnets. Unibase DA is live on **Base Sepolia** (testnet); its Base/BSC mainnet contracts are in audit.
 
