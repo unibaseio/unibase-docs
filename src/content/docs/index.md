@@ -46,6 +46,7 @@ See [Status & Maturity](/overview/status/) for per-module status (live / testnet
 | **Unibase Pay** | x402 on BNB Chain — agents search, pay, access. Privy wallet, micropayments. |
 | **Unibase DA** | Data availability — erasure-coded, ZK-verified, honest-one fraud proofs, EB+ capacity. |
 
-> Memory is **[Membase](https://membase.com)**, a separate product with its own accounts and
-> billing, documented at [docs.membase.com](https://docs.membase.com). The Chrome extension
-> above belongs to it.
+> Memory is **[Membase](https://membase.com)**, a separate product: a hosted memory layer for
+> people and AI agents, with a web app and developer SDKs.
+> **It is paid by card and uses no tokens.** Its own accounts, its own billing, documented at
+> [docs.membase.com](https://docs.membase.com). The Chrome extension above belongs to it.
