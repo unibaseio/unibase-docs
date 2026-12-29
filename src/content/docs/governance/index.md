@@ -2,7 +2,7 @@
 title: "Governance"
 ---
 
-Unibase protocol parameters — staking minimums, slashing penalties, proof timings, contract upgrades — are controlled by **UB holders**, not by a team key.
+Unibase protocol parameters — staking minimums, slashing penalties, proof timings, contract upgrades — are designed to be controlled by **UB holders**. **Today the deployer still holds admin rights and can bypass votes** — see [Deployments](#deployments).
 
 The path is deliberately boring: **lock UB → get vUB voting power → signal on Snapshot → bind on-chain via the Governor → wait out a Timelock → execute**. Every step has a brake.
 
@@ -10,7 +10,7 @@ The path is deliberately boring: **lock UB → get vUB voting power → signal o
 
 ### If you hold UB, here's the short version
 
-**What do I actually get?** Lock UB and you get vUB — voting weight plus a share of staking rewards. Lock longer, get more of both (up to 2.5×).
+**What do I actually get?** Lock UB and you get vUB — voting weight. Lock longer, get more of it (up to 2.5×). There is no reward stream today, so locking UB pays no yield.
 
 **Do I have to vote on everything?** No. You can **delegate** your weight to someone who follows governance closely, and take it back whenever you like. Delegating doesn't move or risk your UB — it only moves the vote.
 
@@ -146,7 +146,7 @@ Pick the level of involvement you actually have time for:
 
 | I want to... | Do this |
 |---|---|
-| **Earn and stay passive** | Lock UB for rewards, then [delegate](/governance/staking/#delegating-your-vote) your weight to someone who follows governance. Your vote still counts; you don't have to show up |
+| **Take part without voting yourself** | Lock UB, then [delegate](/governance/staking/#delegating-your-vote) your weight to someone who follows governance. Your vote still counts; you don't have to show up |
 | **Vote myself** | Lock UB (your first stake self-delegates), then vote on [Snapshot](https://snapshot.box/#/s:unibase.eth) — gasless — or on-chain for binding proposals |
 | **Vote on others' behalf** | Build a track record in the forum and on Snapshot, and ask holders to delegate to you. Delegated weight is revocable at any time, so it has to be re-earned continuously |
 | **Change something** | Start an RFC — see [Governance Process](/governance/process/). Below the 2.5M vUB proposal threshold, partner with a delegate who clears it |
@@ -156,7 +156,7 @@ Pick the level of involvement you actually have time for:
 
 ### Next steps
 
-* [Staking & vUB](/governance/staking/) — lock UB, pick a duration, delegate, claim rewards, unstake
+* [Staking & vUB](/governance/staking/) — lock UB, pick a duration, delegate, unstake
 * [Governance Process](/governance/process/) — RFC → Temperature Check → on-chain vote *(draft)*
 * [Proposals & Execution](/governance/proposals/) — proposal lifecycle, governed parameters, `cast` recipes
 * [Unibase DA Architecture](/unibase-da/components/) — what these parameters actually control

@@ -35,7 +35,7 @@ curl https://api.x402.unibase.com/v2/supported
 
 ### 5. What V2 supports
 
-* **Networks** — BNB Smart Chain, BSC Testnet, Base, Base Sepolia, Polygon, Arbitrum One
+* **Networks** — BNB Smart Chain, BSC Testnet, Base, Base Sepolia
 * **Schemes** — `exact` (fixed amount), `upto` (metered, settle actual usage), `batch-settlement` (many micropayments, one transaction)
 * **Assets** — ERC-20 via Permit2; EIP-3009 gasless transfers
 

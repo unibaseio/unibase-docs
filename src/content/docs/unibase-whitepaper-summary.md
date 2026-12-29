@@ -2,6 +2,10 @@
 title: "Unibase Whitepaper"
 ---
 
+:::caution[Historical document]
+This summarizes an earlier whitepaper. Product scope, performance figures, revenue plans and the roadmap below do not describe the current state. See [Status & Maturity](/overview/status/).
+:::
+
 **Unibase — Decentralized AI Memory Layer for Autonomous Agents**
 
 
@@ -151,6 +155,6 @@ Unibase does not offer its token to users in jurisdictions where such offerings 
 * Website: https://unibase.com
 * Twitter: @unibase\_ai
 * Github: https://github.com/unibaseio
-* Docs: https://openos-labs.gitbook.io/unibase-docs
+* Docs: https://docs.unibase.com
 * Explorer: https://www.explorer.unibase.com
 * BitAgent: https://www.bitagent.io

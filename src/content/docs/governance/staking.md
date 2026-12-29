@@ -2,9 +2,11 @@
 title: "Staking & vUB"
 ---
 
-Lock **UB** in the `VUB` contract to mint **vUB** — vote-escrowed UB. vUB is simultaneously your **voting power** and your claim on **staking rewards**.
+Lock **UB** in the `VUB` contract to mint **vUB** — vote-escrowed UB. vUB is your **voting power**.
 
-> This is *governance* staking. It is separate from **node staking**, where DA storage nodes bond UB against slashing — see [DA Architecture](/unibase-da/components/). Node stake earns storage rewards and carries slashing risk; vUB earns incentive rewards and carries no slashing risk.
+> **There is no reward stream today.** Locking UB pays no yield. The contract supports rewards, and the sections below describe how they would work if one is ever funded.
+
+> This is *governance* staking. It is separate from **node staking**, where DA storage nodes bond UB against slashing — see [DA Architecture](/unibase-da/components/). Node stake earns storage rewards and carries slashing risk; vUB carries no slashing risk.
 
 ***
 
@@ -12,7 +14,7 @@ Lock **UB** in the `VUB` contract to mint **vUB** — vote-escrowed UB. vUB is s
 
 ```
 UB ──stake(amount, duration)──▶ vUB minted (lock-weighted)
-                                  │ voting power + reward accrual
+                                  │ voting power
                                   ▼
                             lock expires
                                   │ unstake()  → vUB burned immediately
@@ -72,7 +74,7 @@ vUB   = 1,000 × 1.743 = 1,742.7 vUB
 
 ### Rewards
 
-Staking APY is paid in a separate community-incentive token (which may be UB itself), funded from the treasury reserve and **streamed** over a duration:
+No rewards are being paid today. If a reward stream is funded, it is paid in a separate token (which may be UB itself) and **streamed** over a duration:
 
 * Accrual is Synthetix-style pro-rata over **vUB weight** — a 2.5× boosted position earns 2.5× the rewards of the same UB locked at 1.00×.
 * `getReward()` is claimable at any time, **including after unstaking** — accrual is snapshotted at every balance change.
@@ -109,7 +111,7 @@ cast call $VUB "delegates(address)(address)" $(cast wallet address $PRIVATE_KEY)
 
 **Timing matters.** The Governor snapshots voting weight once, at the end of the voting delay. Delegating after that snapshot has no effect on proposals already in flight — it applies to the next one. Delegate before you need to, not when a vote is already open.
 
-> An undelegated balance votes with **nobody**. If you delegated away years ago and forgot, your stake is still earning rewards while someone else casts its vote — check `delegates(you)`.
+> An undelegated balance votes with **nobody**. If you delegated away years ago and forgot, someone else is still casting your vote — check `delegates(you)`.
 
 ***
 

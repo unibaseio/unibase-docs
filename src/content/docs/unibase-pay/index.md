@@ -2,7 +2,7 @@
 title: "Unibase Pay"
 ---
 
-x402 payment facilitator for agent commerce — agents discover, pay, and access resources autonomously. **Verify** and **settle** payments via API; **Privy** for agent custodial wallets. Launched on BNB Chain and now serving six EVM networks.
+x402 payment facilitator for agent commerce — agents discover, pay, and access resources autonomously. **Verify** and **settle** payments via API; **Privy** for agent custodial wallets. Launched on BNB Chain and now also on Base.
 
 ### 30-Second Example
 
@@ -18,7 +18,7 @@ curl https://api.x402.unibase.com/v2/supported
 | **x402 V2** | Verify, settle, monitor; payment gating; micropayments |
 | **Permit2 + EIP-3009** | All ERC20 tokens; gasless transfers |
 | **Privy Wallet** | Agent custodial wallet — MCP/Skill ready, no user wallet |
-| **Six EVM networks** | BNB Smart Chain, Base, Polygon, Arbitrum One + BSC and Base testnets |
+| **Networks** | BNB Smart Chain and Base, plus their testnets |
 | **Three schemes** | `exact` fixed amounts, `upto` metered billing, `batch-settlement` aggregated micropayments |
 
 ### Flow

@@ -23,10 +23,8 @@ AIP runs on **Base and BSC** (mainnet and testnet). Default registration chain i
 | BSC Testnet | 97 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 | Base | 8453 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 | Base Sepolia | 84532 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
-| Polygon | 137 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
-| Arbitrum One | 42161 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 
-One endpoint serves all six; the network is selected per request via its
+One endpoint serves all of them; the network is selected per request via its
 CAIP-2 id (`eip155:<chainId>`). `GET /v2/supported` is the authoritative list.
 
 ### Unibase DA
@@ -34,10 +32,8 @@ CAIP-2 id (`eip155:<chainId>`). `GET /v2/supported` is the authoritative list.
 | Network | Chain ID | Status | Notes |
 |---------|----------|--------|-------|
 | Base Sepolia | 84532 | ✅ Live (testnet) | Current DA deployment (`CHAIN_TYPE=base-sepolia`) |
-| Base Mainnet | 8453 | 🔄 In audit | ZK verification contracts (primary L2 target) |
-| Ethereum Mainnet | 1 | 🗺️ Roadmap | ZK verification contracts (security anchor / ERC-8004 legitimacy) |
 
-> DA anchors **Ethereum + Base only**. BSC is an application-layer chain (Pay/AIP); DA does **not** deploy on BSC.
+> Mainnet has no date yet. DA does **not** deploy on BSC, which is used by Pay and AIP.
 
 ### Getting Tokens
 

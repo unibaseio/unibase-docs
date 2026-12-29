@@ -26,5 +26,4 @@ Unibase DA provides decentralized, persistent storage:
 
 * **Distributed Storage** — Reed-Solomon `(N,K)` erasure coding; any `K` of `N` shards reconstruct the data.
 * **On-chain Verifiability** — ZK-based **encoding** and **availability** proofs under an **honest-one** fraud-proof model (a single honest party forces correctness).
-* **Multi-EVM** — Settles on **Base** (primary), with **BSC** on the roadmap.
-* **High Performance** — 32–81 GB/s throughput, EB+ capacity, million-node scale.
+* **Status** — Runs on the **Base Sepolia** testnet. Mainnet has no date yet.

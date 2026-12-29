@@ -18,7 +18,7 @@ title: "Troubleshooting"
 #### Connection / Timeout errors
 
 * Check your network can reach the RPC and Hub endpoints
-* Verify `CHAIN_TYPE` matches your target network (e.g. `opbnb-testnet`)
+* Verify `CHAIN_TYPE` matches your target network (e.g. `base-sepolia` for Unibase DA)
 * For firewall/proxy environments, ensure outbound HTTPS is allowed
 
 #### Import errors (Python)

@@ -31,7 +31,8 @@ For **AIP**:
 |---------|---------------|----------|
 | BNB Chain Mainnet | https://bsc-dataseed.binance.org | 56 |
 | BNB Chain Testnet | https://data-seed-prebsc-1-s1.binance.org:8545 | 97 |
-| OPBNB Testnet | https://opbnb-testnet-rpc.bnbchain.org | 5611 |
+| Base Mainnet | https://mainnet.base.org | 8453 |
+| Base Sepolia | https://sepolia.base.org | 84532 |
 
 ### 5. Supported Networks
 

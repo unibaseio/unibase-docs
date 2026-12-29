@@ -10,12 +10,12 @@ Unibase is building the foundation for the **Open Agent Internet** — a modular
 
 ### 2. Project Status
 
-* ✅ **Live** on **BNB Chain** and **Base** mainnet
+* ✅ AIP and Unibase Pay are **live** on **BNB Chain** and **Base** mainnet
+* 🧪 Unibase DA is on **testnet** (Base Sepolia)
 * ✅ SDKs, Docs, and Explorer fully released
 * ✅ Integrated with **MCP, ElizaOS, Virtuals, and Swarms**
-* ✅ 1,000+ agent interactions recorded via Unibase SDK
 
-See [Status & Maturity](/overview/status/) for per-module status (live / testnet / in audit).
+See [Status & Maturity](/overview/status/) for per-module status.
 
 ### 3. Choose Your Path
 
@@ -44,7 +44,7 @@ See [Status & Maturity](/overview/status/) for per-module status (live / testnet
 |--------|----------|
 | **AIP Protocol** | Agent interoperability — identity, permissioning, shared memory. ERC-8004 & x402. |
 | **Unibase Pay** | x402 on BNB Chain — agents search, pay, access. Privy wallet, micropayments. |
-| **Unibase DA** | Data availability — erasure-coded, ZK-verified, honest-one fraud proofs, EB+ capacity. |
+| **Unibase DA** | Data availability — erasure-coded, honest-one fraud proofs, verified on-chain when challenged. Testnet. |
 
 > Memory is **[Membase](https://membase.com)**, a separate product: a hosted memory layer for
 > people and AI agents, with a web app and developer SDKs.

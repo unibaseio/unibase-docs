@@ -28,8 +28,8 @@ go run upload.go --path=./your-file --sk=<your-secret-key>
 | Network | `CHAIN_TYPE` | Status |
 |---------|-------------|--------|
 | Base Sepolia | `base-sepolia` | ✅ Testnet |
-| Base Mainnet | `base` | 🛣 Roadmap |
-| BSC | `bsc-mainnet` | 🛣 Roadmap |
+
+Mainnet has no date yet.
 
 ### 5. Data Flow
 

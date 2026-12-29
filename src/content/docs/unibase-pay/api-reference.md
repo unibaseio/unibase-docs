@@ -92,7 +92,7 @@ registered `scheme@network`.
 
 ### Supported Networks
 
-All six networks expose all three schemes.
+Each network below exposes all three schemes.
 
 | Network | CAIP-2 | Chain ID |
 |---------|--------|----------|
@@ -100,8 +100,6 @@ All six networks expose all three schemes.
 | BSC Testnet | `eip155:97` | 97 |
 | Base | `eip155:8453` | 8453 |
 | Base Sepolia | `eip155:84532` | 84532 |
-| Polygon | `eip155:137` | 137 |
-| Arbitrum One | `eip155:42161` | 42161 |
 
 ### Payment Schemes
 

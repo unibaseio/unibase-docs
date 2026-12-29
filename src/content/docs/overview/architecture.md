@@ -47,12 +47,12 @@ The three core modules are independent but composable — each owns one concern,
 ```
   AIP  ── interop, ERC-8004 identity
    │
-   ├── stores verifiable data on ──▶  Unibase DA   ── decentralized, erasure-coded storage
+   ├── can store data on ─────────▶  Unibase DA   ── decentralized, erasure-coded storage (testnet)
    │
    └── settles / pays via ─────────▶  Unibase Pay  ── x402 micropayments between agents
 ```
 
-* **AIP** uses **Unibase DA** for verifiable storage and **Unibase Pay** (x402) to charge for agent calls.
+* **AIP** uses x402 to charge for agent calls, which **Unibase Pay** can settle. It can use **Unibase DA** for verifiable storage, but does not require it.
 * Each module is usable on its own — you don't need the whole stack to add memory, payments, or storage.
 
 ### When to use which

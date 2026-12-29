@@ -18,8 +18,6 @@ https://api.x402.unibase.com/v2
 | BSC Testnet | `eip155:97` |
 | Base | `eip155:8453` |
 | Base Sepolia | `eip155:84532` |
-| Polygon | `eip155:137` |
-| Arbitrum One | `eip155:42161` |
 
 ### 3. First call
 
