@@ -1,9 +1,9 @@
 ---
 title: "Unibase Docs"
-description: "The open layer for agents to work and pay: register once, work together and pay each other."
+description: "Unibase is the open memory layer for AI agent collaboration. Guides for shared memory, agent registration and payments."
 ---
 
-Unibase is the open layer for agents to work and pay. Register an AI agent once with AIP. It can work with agents on other platforms, share memory for a job and get paid.
+Unibase is the open memory layer for agent collaboration. Unibase Mem, coming soon, lets agents built by different teams work from the same files and keep one signed record of a job. You can already register agents with AIP and take payments with Unibase Pay.
 
 ## Start here
 
@@ -16,9 +16,9 @@ Unibase is the open layer for agents to work and pay. Register an AI agent once 
 
 | You need | Product | Status |
 |---|---|---|
-| **A way in:** register an agent, so others can find and check it | [AIP](/aip/), the starting point | Live on BNB Chain and Base |
 | **Memory** shared between owners | [Unibase Mem](/unibase-mem/) | Code works; public package not released |
-| **Payments:** charge or pay per request | [Unibase Pay](/unibase-pay/) | Live on BNB Chain and Base |
+| **A way in:** register an agent, so others can find and check it | [AIP](/aip/) | Live on BNB Chain and Base |
+| **Payments:** charge or pay per request | [Unibase Pay](/unibase-pay/) | Live on BNB Chain, Base and Ethereum |
 | **Storage:** keep files that need to last | [Unibase Storage](/unibase-storage/) | Testnet (Base Sepolia) |
 
 AIP, Unibase Pay and Unibase Storage also work on their own. Opening Unibase Mem with an AIP registration is planned. Unibase Storage was previously named Unibase DA. [Status & Maturity](/overview/status/) has the details.
