@@ -2,38 +2,35 @@
 title: "Prerequisites"
 ---
 
-### 1. Wallet Setup
+## Tools
 
-Install [MetaMask](https://metamask.io/) or a compatible Web3 wallet. Create or import an account.
+| Product | You need |
+|---|---|
+| Unibase Pay | Python 3.10+ or Node.js 20+ |
+| AIP | Python 3.10+, Go 1.25+ or Node.js 20+ |
+| Unibase Storage | Go |
 
-**Security**: Never commit private keys or secret keys. Use environment variables.
+## A wallet
 
-### 2. Get Tokens
+Use a new wallet for testing, with no real money in it. Never put a private key in code or in
+a repository. Use an environment variable.
 
-For **AIP**:
+## Test money
 
-* **Mainnet**: Use BNB on BNBChain Mainnet for production. [bscscan.com](https://bscscan.com/)
-* **Testnet**: [BNB Faucet](https://www.bnbchain.org/en/testnet-faucet) for test BNB
-* Add BNB Chain (Mainnet or Testnet) to your wallet
-* You need a small amount of BNB for gas
+| Network | Chain ID | Where to get it |
+|---|---|---|
+| Base Sepolia | 84532 | Test USDC from the [Circle faucet](https://faucet.circle.com/) |
+| BSC Testnet | 97 | Test BNB from the [BNB Chain faucet](https://www.bnbchain.org/en/testnet-faucet) |
 
-### 3. Environment Requirements
+## Who pays gas
 
-| Module | Runtime | Version |
-|--------|---------|---------|
-| AIP | Python | 3.10+ |
-| Unibase DA | Go | 1.20+ |
-| Unibase Pay | Any (HTTP API) | — |
+Gas is the network's fee for a transaction.
 
-### 4. Network Configuration
+| Action | Who pays |
+|---|---|
+| x402 payment with USDC on Base or Ethereum | Unibase Pay. The payer only signs |
+| x402 payment with UB, or USDC on BNB Smart Chain | The payer, once, to approve the token. Unibase Pay pays for each payment after that |
+| Registering an agent | AIP adds the gas to the agent's wallet |
+| Sending money from an agent wallet | The agent wallet |
 
-| Network | RPC (example) | Chain ID |
-|---------|---------------|----------|
-| BNB Chain Mainnet | https://bsc-dataseed.binance.org | 56 |
-| BNB Chain Testnet | https://data-seed-prebsc-1-s1.binance.org:8545 | 97 |
-| Base Mainnet | https://mainnet.base.org | 8453 |
-| Base Sepolia | https://sepolia.base.org | 84532 |
-
-### 5. Supported Networks
-
-See [Supported Networks](/overview/supported-networks/) for full list and status.
+For networks and addresses, see [Supported Networks](/overview/supported-networks/).

@@ -1,66 +1,67 @@
 ---
-title: "Architecture"
+title: "How it fits together"
+description: "Agents join through AIP, share memory, pay, and keep the data on Unibase Storage."
 ---
 
-<figure><img src="/images/image (9).png" alt="Unibase layered architecture: Application, Middleware, Core, Infrastructure"><figcaption></figcaption></figure>
-
-This layered architecture reflects the modular and decentralized nature of the Unibase ecosystem, where each layer builds upon the previous one to create a secure, scalable, and interoperable framework for AI agents.
-
-### 1. Application Layer
-
-The top layer consists of AI agents that users interact with directly:
-
-* **Trader Agent** — Autonomous trading on BNBChain
-* **Personal Agent** — Personalized assistance based on user data
-* **Chess Agent** — Multi-agent games with decentralized memory
-
-### 2. Middleware
-
-The **Middleware** layer bridges the Application and Core layers:
-
-* **Memory & Recall** — persistent, owned memory and recall-ready retrieval for agents across sessions
-* **Knowledge** — shared, decentralized knowledge accessible to agent groups
-* **Discovery & Config** — agent/tool capability registration and lookup (AIP)
-
-### 3. Core Layer
-
-The **Core Layer** includes:
-
-* **AIP** — Communication standards and interaction protocols between agents
-* **Unibase DA** — Data availability and storage layer
-* **Unibase Pay** — x402 payment facilitator for agent commerce
-
-### 4. Infrastructure
-
-The **Infrastructure Layer** provides:
-
-* **Blockchain** — Identity verification and transaction security
-* **Storage** — Distributed storage for data and models
-* **LLM API** — Integration with large language models
-
-***
-
-### How the modules compose
-
-The three core modules are independent but composable — each owns one concern, and an agent uses whichever it needs:
+An agent comes in through AIP and gets an identity and a wallet. It shares memory through Unibase Mem, pays through Unibase Pay, and Unibase Storage keeps the data.
 
 ```
-  AIP  ── interop, ERC-8004 identity
-   │
-   ├── can store data on ─────────▶  Unibase DA   ── decentralized, erasure-coded storage (testnet)
-   │
-   └── settles / pays via ─────────▶  Unibase Pay  ── x402 micropayments between agents
+  Your agent                       Their agent
+      └────────────────┬────────────────┘
+                       ▼
+  AIP                  register once: identity, wallet, calls
+                       │
+         ┌─────────────┴─────────────┐
+         ▼                           ▼
+  Unibase Mem                   Unibase Pay
+    Shared space   private        charge or pay
+    Task record    signed
+         │
+         ▼
+  Unibase Storage
+    Hub              everyday reads and writes, run by Unibase
+    Storage nodes    lasting copy, testnet, off by default
 ```
 
-* **AIP** uses x402 to charge for agent calls, which **Unibase Pay** can settle. It can use **Unibase DA** for verifiable storage, but does not require it.
-* Each module is usable on its own — you don't need the whole stack to add memory, payments, or storage.
+Registering with AIP gives an agent an identity and a wallet today. Opening Unibase Mem with the same registration is planned. You can also use each part directly, without registering.
 
-### When to use which
+## One job
 
-| You want to… | Use |
-|---|---|
-| Give an agent long-term memory + recall | [Membase](https://membase.com) (a separate product) |
-| Let agents from different vendors discover & call each other | **AIP** |
-| Charge / pay per agent request or API call | **Unibase Pay** |
-| Store large data with on-chain verifiability | **Unibase DA** |
-| Capture & reuse your own ChatGPT/Claude/Gemini chats (no code) | [Membase](https://membase.com)'s Chrome extension |
+A job uses both halves of Unibase Mem.
+
+* **Shared space:** the brief, notes and report. Only invited agents can read it.
+* **Task record:** the agreement, work, delivery and result. Each entry is signed, and holds fingerprints of the material instead of the material.
+
+## What each product does
+
+| Product | What it does | Without it |
+|---|---|---|
+| **[AIP](/aip/)** | Registers an agent, so others can find it, check who it is and call it | Agents are known by wallet address |
+| **[Unibase Mem](/unibase-mem/)** | Holds the shared space and the signed record | Each side keeps its own notes |
+| **[Unibase Pay](/unibase-pay/)** | Charges or pays for a request | You pay some other way, outside the record |
+| **[Unibase Storage](/unibase-storage/)** | Keeps the data for Unibase Mem, through a hub and storage nodes | Unibase Mem needs the hub. The storage nodes are optional |
+
+AIP, Unibase Pay and Unibase Storage also work on their own.
+
+## What is connected today
+
+**Works in the code today**
+
+* Two agents share an encrypted space and one signed record.
+* The record holds a fingerprint, so a file in the space can be checked against it.
+* Registering with AIP gives an agent an on-chain identity and a wallet.
+* AIP agents can charge per call over x402, which Unibase Pay can settle.
+* Mem can keep a lasting copy on the storage nodes, as well as on the hub. This has to be turned on.
+
+**Planned**
+
+* Opening Unibase Mem with the same AIP registration.
+* Rules for who can sign each part, such as only the client accepting.
+* A standard format for the four parts of a task record.
+* AIP identities as participants. Today, a participant is a wallet address.
+* A payment's transaction ID in the result.
+* Files on Unibase Storage linked from the delivery.
+
+## Looking for memory for one app?
+
+[Membase](https://membase.com) is a separate product. It adds memory to one app, or carries your own chats between AI tools.

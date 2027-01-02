@@ -1,5 +1,5 @@
 ---
-title: "Unibase DA Quick Start"
+title: "Unibase Storage Quick Start"
 ---
 
 ### 1. Clone & Build
@@ -26,15 +26,11 @@ go build
 ./download --name=<file_name> --path=./save-dir --sk=<secret_key>
 ```
 
-### Supported Networks
+### Supported network
 
-| Network | CHAIN_TYPE |
-|---------|------------|
-| Base Sepolia (testnet) | `base-sepolia` |
-| Base Mainnet (roadmap) | `base` |
-| Ethereum Mainnet (roadmap) | `ethereum` |
+Base Sepolia (`base-sepolia`), a testnet. Mainnet has no date yet.
 
 ### Next Steps
 
-* [Nodes Bootstrap](/unibase-da/quick-start/nodes-bootstrap/) — Run Stream, Storage, or Validator nodes
-* [Nodes Operations](/unibase-da/quick-start/nodes-operations/)
+* [Nodes Bootstrap](/unibase-storage/quick-start/nodes-bootstrap/) — Run Stream, Storage, or Validator nodes
+* [Nodes Operations](/unibase-storage/quick-start/nodes-operations/)

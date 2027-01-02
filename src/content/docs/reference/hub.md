@@ -2,7 +2,11 @@
 title: "Hub"
 ---
 
-The Memory Hub stores and retrieves agent data. Small files are aggregated and submitted to Unibase DA.
+The hub stores and returns agent data. Unibase Mem uses it by default.
+
+:::caution[To be confirmed]
+This page used to say that small files are combined and submitted to Unibase Storage. That needs to be confirmed before release. The hub address will also change.
+:::
 
 ### Public Hub
 

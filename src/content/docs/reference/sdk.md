@@ -1,44 +1,27 @@
 ---
-title: "SDK"
+title: "SDKs and packages"
 ---
 
-### Memory
+| Product | Language | Install |
+|---|---|---|
+| **AIP** | Python 3.10+ | `pip install "a2a-sdk<1.0" git+https://github.com/unibaseio/aip-python-sdk.git` |
+| **AIP** | Go 1.25+ | `go get github.com/unibaseio/aip-go-sdk` |
+| **AIP** | Node.js 20+ | `npm install github:unibaseio/aip-ts-sdk` |
+| **Unibase Pay** | Python, TypeScript, Go | The open-source x402 packages. See [Take your first payment](/unibase-pay/quick-start/) |
+| **Unibase Storage** | Go | [unibase-da-sdk](https://github.com/unibaseio/unibase-da-sdk), testnet only |
+| **Unibase Mem** | Python | Not released yet. See [Unibase Mem](/unibase-mem/) |
 
-For memory, see **[docs.membase.com](https://docs.membase.com)** — one memory across ChatGPT,
-Claude and your own agents, with containers, documents, REST and MCP. It is a separate product
-with its own packages, accounts and billing.
+## Versions
 
-### AIP
+The AIP SDKs have no version numbers yet, and they install the latest code. For anything you
+depend on, pin a commit:
 
-| SDK | Link | Language |
-|-----|------|----------|
-| Go | [github.com/unibaseio/aip-go-sdk](https://github.com/unibaseio/aip-go-sdk) | Go |
-| Python | [github.com/unibaseio/unibase-aip-sdk](https://github.com/unibaseio/unibase-aip-sdk) (`aip_sdk`) | Python |
-
-**Install:**
 ```bash
-go get github.com/unibaseio/aip-go-sdk
-# Python:
-pip install git+https://github.com/unibaseio/unibase-aip-sdk.git
+pip install "a2a-sdk<1.0" "git+https://github.com/unibaseio/aip-python-sdk.git@<commit>"
+go get github.com/unibaseio/aip-go-sdk@<commit>
 ```
 
-### Unibase DA
+## Membase
 
-| SDK | Link | Language |
-|-----|------|----------|
-| Go | [github.com/unibaseio/unibase-da-sdk](https://github.com/unibaseio/unibase-da-sdk) | Go |
-
-**Usage:**
-```bash
-git clone https://github.com/unibaseio/unibase-da-sdk.git
-cd unibase-da-sdk
-export CHAIN_TYPE=base-sepolia
-cd example/upload && go build && ./upload --path=./file --sk=<secret_key>
-```
-
-### Unibase Pay
-
-Unibase Pay is HTTP API-based. No SDK required.
-
-* **Base URL**: `https://api.x402.unibase.com/v2`
-* **Protocol**: [x402.org](https://x402.org)
+[Membase](https://docs.membase.com) is a separate product with its own packages, accounts and
+billing.

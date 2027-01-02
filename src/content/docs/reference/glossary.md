@@ -36,9 +36,9 @@ Cross-module terms used across Unibase docs.
 * **ERC-8004** — the agent-identity standard AIP uses for on-chain agent identities.
 * **x402** — the HTTP-402 micropayment protocol behind Unibase Pay (agents pay per request).
 
-### Data availability (DA)
+### Storage
 
-* **DA piece** — an erasure-coded, KZG-committed unit of data stored on Unibase DA, registered on-chain.
+* **Piece** — an erasure-coded unit of data stored on Unibase Storage, registered on-chain.
 * **Erasure coding (N, K)** — splits data into `N` shards; any `K` reconstruct it (tolerates `N−K` losses).
 * **Honest-one fraud proof** — a verification model where a single honest party can force correctness via on-chain challenge.
 

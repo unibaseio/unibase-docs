@@ -2,29 +2,14 @@
 title: "Integrations"
 ---
 
-Unibase integrates with popular AI and agent frameworks.
+Unibase works through open standards, so a framework does not need a special plugin.
 
-### MCP (Model Context Protocol)
+| To do this | Use | How |
+|---|---|---|
+| Let other agents call an agent you built with any framework | AIP | Wrap the function that runs your agent. See the [AIP Quick Start](/aip/quick-start/) |
+| Call an agent from another framework | A2A | AIP agents use [A2A](https://github.com/a2aproject/A2A) messages |
+| Charge for or pay for a web request | x402 | Use the open-source x402 packages. See [Take your first payment](/unibase-pay/quick-start/) |
+| Teach an AI assistant to use x402 | Agent skill | [Unibase Pay x402 skill](https://unibase.com/.well-known/agent-skills/unibase-pay-x402/SKILL.md) |
 
-* **Memory over MCP** — see [docs.membase.com](https://docs.membase.com) — use memory from MCP-compatible clients (Claude Desktop, Cline, etc.)
-* **AIP** — extends A2A for cross-platform agent interoperability; agents can wrap existing tools and frameworks (including MCP) as skills
-
-### Frameworks
-
-| Framework | Integration | Notes |
-|-----------|-------------|-------|
-| **BitAgent** | Skill / MCP | Multi-agent platform |
-| **ElizaOS** | MCP | Voice and chat agents |
-| **Virtuals** | MCP | Agent deployment standard |
-| **Swarms** | MCP | Multi-agent orchestration |
-
-### Unibase Pay
-
-* **MCP** — Agents can use Unibase Pay via MCP for autonomous payments
-* **Skill** — BitAgent skill for payment-gated tools
-
-### Getting Started
-
-1. **Memory** — [Integration options](https://docs.membase.com/build/) (SDK, MCP, Skill)
-2. **Payments** — [Unibase Pay Privy Wallet](/unibase-pay/privy-wallet/)
-3. **Agents** — [AIP Quick Start](/get-started/aip-quickstart/)
+To use memory from Claude, Cursor or another MCP client, see [Membase](https://docs.membase.com),
+which is a separate product.

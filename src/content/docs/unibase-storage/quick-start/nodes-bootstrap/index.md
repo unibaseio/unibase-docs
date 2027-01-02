@@ -2,7 +2,7 @@
 title: "Nodes Bootstrap"
 ---
 
-Run Unibase DA nodes: **Stream** (encode), **Storage** (store + prove), **Validator** (watch + challenge).
+Run Unibase Storage nodes: **Stream** (encode), **Storage** (store + prove), **Validator** (watch + challenge).
 
 ### Node Types
 
@@ -14,7 +14,7 @@ Run Unibase DA nodes: **Stream** (encode), **Storage** (store + prove), **Valida
 
 ### Download
 
-[Unibase DA SDK](https://github.com/unibaseio/unibase-da-sdk)
+[Unibase Storage SDK](https://github.com/unibaseio/unibase-da-sdk)
 
 ### Environment
 
@@ -24,10 +24,10 @@ export CHAIN_TYPE=base-sepolia
 
 ### Quick Links
 
-* [Storage Node](/unibase-da/quick-start/nodes-bootstrap/storage-node/)
-* [Validator Node](/unibase-da/quick-start/nodes-bootstrap/validator-node/)
-* [Stream Node](/unibase-da/quick-start/nodes-bootstrap/stream-node/)
-* [Docker](/unibase-da/quick-start/nodes-bootstrap/docker/)
+* [Storage Node](/unibase-storage/quick-start/nodes-bootstrap/storage-node/)
+* [Validator Node](/unibase-storage/quick-start/nodes-bootstrap/validator-node/)
+* [Stream Node](/unibase-storage/quick-start/nodes-bootstrap/stream-node/)
+* [Docker](/unibase-storage/quick-start/nodes-bootstrap/docker/)
 
 ### Gateway Server
 

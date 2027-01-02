@@ -7,8 +7,8 @@ title: "Networks"
 | Module | Networks | Status |
 |--------|----------|--------|
 | AIP | BNB Chain, Base + their testnets | ✅ Live |
-| Unibase Pay | BNB Chain, Base + their testnets | ✅ Live |
-| Unibase DA | Base Sepolia | 🧪 Testnet |
+| Unibase Pay | BNB Chain, Base, Ethereum + their testnets | ✅ Live |
+| Unibase Storage | Base Sepolia | 🧪 Testnet |
 
 See [Supported Networks](/overview/supported-networks/) for chain IDs.
 

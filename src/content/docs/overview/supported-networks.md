@@ -23,17 +23,19 @@ AIP runs on **Base and BSC** (mainnet and testnet). Default registration chain i
 | BSC Testnet | 97 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 | Base | 8453 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 | Base Sepolia | 84532 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
+| Ethereum | 1 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
+| Sepolia | 11155111 | ✅ Live | [api.x402.unibase.com/v2](https://api.x402.unibase.com/v2) |
 
 One endpoint serves all of them; the network is selected per request via its
 CAIP-2 id (`eip155:<chainId>`). `GET /v2/supported` is the authoritative list.
 
-### Unibase DA
+### Unibase Storage
 
 | Network | Chain ID | Status | Notes |
 |---------|----------|--------|-------|
-| Base Sepolia | 84532 | ✅ Live (testnet) | Current DA deployment (`CHAIN_TYPE=base-sepolia`) |
+| Base Sepolia | 84532 | ✅ Live (testnet) | Current deployment (`CHAIN_TYPE=base-sepolia`) |
 
-> Mainnet has no date yet. DA does **not** deploy on BSC, which is used by Pay and AIP.
+> Mainnet has no date yet. It does **not** deploy on BSC, which is used by Pay and AIP.
 
 ### Getting Tokens
 

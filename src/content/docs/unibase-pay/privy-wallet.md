@@ -1,35 +1,78 @@
 ---
-title: "Privy Custodial Wallet"
+title: "Agent wallet"
 ---
 
-Unibase Pay provides a **Privy-based third-party custodial wallet** for AI agents, enabling them to hold and spend funds autonomously.
+A wallet for an agent, approved by its owner in a browser. The agent never sees the private
+key. It gets a sign-in token and asks the wallet service to act.
 
-### Key Features
+The wallet is **custodial**: the key is held through [Privy](https://privy.io), a wallet
+provider. Keep only what the agent needs there.
 
-* **Agent-owned** — Wallet is managed on behalf of the agent
-* **No user wallet required** — Agents can pay without a connected user wallet
-* **MCP & Skill** — Use directly via MCP or skill integration
+## 1. Sign in
 
-### Use Cases
+```bash
+curl -X POST https://api.pay.unibase.com/v1/init --json true
+```
 
-* Agents that need to pay for API calls, tools, or services
-* Autonomous commerce — agents discover, pay, and access resources
-* Micropayments for high-frequency agent interactions
+The reply has an `authUrl`. The owner opens it, approves, and copies the token shown on the
+page. Then:
 
-### Integration
+```bash
+export UNIBASE_PROXY_AUTH="<token>"
+```
 
-The Privy wallet is available through the Unibase Pay infrastructure. Agents can use it via:
+:::caution
+Anyone with this token can spend from the wallet. Keep it out of code, logs and chats.
+:::
 
-* **MCP** — When configured with Unibase Pay MCP tools
-* **Skill** — When using the Unibase Pay skill in skill-based frameworks
+## 2. Get the address
 
-### Security
+The wallet is created at the first sign-in.
 
-* Custodial wallets are managed by the Unibase Pay infrastructure
-* Keys are not exposed to the agent runtime
-* Follow [Security & Best Practices](/resources/security/) for production use
+```bash
+curl https://api.pay.unibase.com/v1/wallets/me \
+  -H "Authorization: Bearer $UNIBASE_PROXY_AUTH"
+```
 
-### Resources
+```json
+{ "ethereum": "0x1234...", "solana": "..." }
+```
 
-* [API Reference](/unibase-pay/api-reference/)
-* [x402 Protocol](https://x402.org)
+The `ethereum` address is the same on BNB Smart Chain and Base.
+
+## 3. Add money
+
+Send tokens to that address, on the network where the agent will pay. The wallet also needs a
+little BNB or ETH, because it pays gas for the transactions it sends.
+
+## 4. Send a payment
+
+`value` is in the smallest unit. This sends 0.001 ETH on Base:
+
+```bash
+curl -X POST https://api.pay.unibase.com/v1/wallets/me/rpc \
+  -H "Authorization: Bearer $UNIBASE_PROXY_AUTH" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "method": "eth_sendTransaction",
+    "caip2": "eip155:8453",
+    "params": {
+      "transaction": { "to": "0x...", "value": "1000000000000000" }
+    }
+  }'
+```
+
+The reply has the transaction ID in `data.hash`.
+
+If a request fails or times out, look at the wallet's transactions before you send it again.
+The first one may have gone through.
+
+## Paying x402 requests
+
+A ready-made way to pay x402 requests from this wallet is not released yet. For now, use a
+wallet key the agent holds itself, as in [Take your first payment](/unibase-pay/quick-start/).
+
+## Use it from an AI assistant
+
+The Unibase Pay skill in [unibase-skills](https://github.com/unibaseio/unibase-skills) teaches an assistant to
+sign in, check a balance and send a payment.

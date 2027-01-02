@@ -146,7 +146,7 @@ Governance will be progressively decentralized.
 
 ### 9. Developer Resources
 
-* 📦 SDKs: [aip-go-sdk](https://github.com/unibaseio/aip-go-sdk) (Go) · [unibase-aip-sdk](https://github.com/unibaseio/unibase-aip-sdk) (Python)
+* 📦 SDKs: [aip-go-sdk](https://github.com/unibaseio/aip-go-sdk) (Go) · [aip-python-sdk](https://github.com/unibaseio/aip-python-sdk) (Python) · [aip-ts-sdk](https://github.com/unibaseio/aip-ts-sdk) (TypeScript)
 * 📚 Docs: [https://docs.unibase.com](https://docs.unibase.com)
 * 🧪 Platform: [https://www.bitagent.io](https://www.bitagent.io/)
 * 🧪Explorer: [https://www.explorer.unibase.com](https://www.explorer.unibase.com/)

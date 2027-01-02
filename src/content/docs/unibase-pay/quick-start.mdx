@@ -1,0 +1,259 @@
+---
+title: "Take your first payment"
+description: "Charge for an API over x402 on a testnet, then pay it from an agent."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+You will run a small API that costs $0.01 per request, then pay for it from an agent.
+Everything happens on Base Sepolia, a testnet, so no real money is used.
+
+## What you need
+
+* Python 3.10+ or Node.js 20+
+* **A seller address:** any wallet address you control. It receives the money.
+* **A buyer key:** the private key of a new wallet made only for this test
+* **Test USDC in the buyer's wallet:** get it from the [Circle faucet](https://faucet.circle.com/). Choose Base Sepolia.
+
+The buyer does not need ETH. It only signs, and Unibase Pay sends the transaction.
+
+## 1. Install
+
+<Tabs syncKey="pay-lang">
+<TabItem label="Python">
+
+```bash
+pip install "x402[fastapi,requests,evm]" uvicorn
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+```bash
+npm install express viem @x402/express @x402/core @x402/evm @x402/fetch
+```
+
+</TabItem>
+</Tabs>
+
+These are the open-source x402 packages. Unibase Pay needs no package of its own: you
+give the server its address.
+
+## 2. Charge for an API
+
+Replace `0xYourWalletAddress` with the seller address.
+
+<Tabs syncKey="pay-lang">
+<TabItem label="Python">
+
+```python title="server.py"
+from fastapi import FastAPI
+from x402 import x402ResourceServer
+from x402.http import FacilitatorConfig, HTTPFacilitatorClient
+from x402.http.middleware.fastapi import payment_middleware
+from x402.mechanisms.evm.exact import ExactEvmServerScheme
+
+NETWORK = "eip155:84532"            # Base Sepolia, a testnet
+PAY_TO = "0xYourWalletAddress"      # where the money goes
+
+unibase_pay = HTTPFacilitatorClient(
+    FacilitatorConfig(url="https://api.x402.unibase.com/v2")
+)
+server = x402ResourceServer(unibase_pay)
+server.register(NETWORK, ExactEvmServerScheme())
+
+routes = {
+    "GET /report": {
+        "accepts": {
+            "scheme": "exact",
+            "price": "$0.01",       # paid in USDC
+            "network": NETWORK,
+            "payTo": PAY_TO,
+        },
+        "description": "A short market report",
+    }
+}
+
+app = FastAPI()
+app.middleware("http")(payment_middleware(routes, server))
+
+@app.get("/report")
+def report():
+    return {"report": "Sales grew 12% this quarter."}
+```
+
+```bash
+uvicorn server:app --port 8000
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+```js title="server.mjs"
+import express from 'express';
+import { paymentMiddleware, x402ResourceServer } from '@x402/express';
+import { HTTPFacilitatorClient } from '@x402/core/server';
+import { ExactEvmScheme } from '@x402/evm/exact/server';
+
+const NETWORK = 'eip155:84532'; // Base Sepolia, a testnet
+const PAY_TO = '0xYourWalletAddress'; // where the money goes
+
+const unibasePay = new HTTPFacilitatorClient({
+  url: 'https://api.x402.unibase.com/v2',
+});
+const server = new x402ResourceServer(unibasePay).register(
+  NETWORK,
+  new ExactEvmScheme(),
+);
+
+const app = express();
+app.use(
+  paymentMiddleware(
+    {
+      'GET /report': {
+        accepts: {
+          scheme: 'exact',
+          price: '$0.01', // paid in USDC
+          network: NETWORK,
+          payTo: PAY_TO,
+        },
+        description: 'A short market report',
+      },
+    },
+    server,
+  ),
+);
+
+app.get('/report', (req, res) => {
+  res.json({ report: 'Sales grew 12% this quarter.' });
+});
+app.listen(8000);
+```
+
+```bash
+node server.mjs
+```
+
+</TabItem>
+</Tabs>
+
+Ask for the report without paying:
+
+```bash
+curl -i http://localhost:8000/report
+```
+
+You get status `402`, with the price in the `PAYMENT-REQUIRED` header.
+
+## 3. Pay from an agent
+
+In a second terminal:
+
+<Tabs syncKey="pay-lang">
+<TabItem label="Python">
+
+```python title="buyer.py"
+import os
+from eth_account import Account
+from x402 import x402ClientSync
+from x402.http import x402HTTPClientSync
+from x402.http.clients import x402_requests
+from x402.mechanisms.evm import EthAccountSigner
+from x402.mechanisms.evm.exact import register_exact_evm_client
+
+account = Account.from_key(os.environ["BUYER_PRIVATE_KEY"])
+
+client = x402ClientSync()
+client.set_spend_controls({"max_amount_per_payment": "$0.05"})  # never pay more than this
+register_exact_evm_client(client, EthAccountSigner(account))
+
+with x402_requests(client) as session:
+    response = session.get("http://localhost:8000/report")
+
+print(response.status_code, response.json())
+if response.ok:
+    receipt = x402HTTPClientSync(client).get_payment_settle_response(response.headers.get)
+    print("Paid in transaction", receipt.transaction)
+```
+
+```bash
+export BUYER_PRIVATE_KEY="0x..."
+python buyer.py
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+```js title="buyer.mjs"
+import { x402Client, x402HTTPClient, wrapFetchWithPayment } from '@x402/fetch';
+import { ExactEvmScheme } from '@x402/evm/exact/client';
+import { privateKeyToAccount } from 'viem/accounts';
+
+const account = privateKeyToAccount(process.env.BUYER_PRIVATE_KEY);
+
+const client = new x402Client();
+client.setSpendControls({ maxAmountPerPayment: '$0.05' }); // never pay more than this
+client.register('eip155:84532', new ExactEvmScheme(account));
+
+const fetchWithPayment = wrapFetchWithPayment(fetch, client);
+const response = await fetchWithPayment('http://localhost:8000/report');
+
+console.log(response.status, await response.json());
+if (response.ok) {
+  const receipt = new x402HTTPClient(client).getPaymentSettleResponse(
+    name => response.headers.get(name),
+  );
+  console.log('Paid in transaction', receipt.transaction);
+}
+```
+
+```bash
+export BUYER_PRIVATE_KEY="0x..."
+node buyer.mjs
+```
+
+</TabItem>
+</Tabs>
+
+You should see the report and a transaction ID:
+
+```text
+200 {'report': 'Sales grew 12% this quarter.'}
+Paid in transaction 0x...
+```
+
+Look the transaction up on [Base Sepolia's explorer](https://sepolia.basescan.org/).
+The seller now has 0.01 test USDC.
+
+## What happened
+
+1. The agent asked for `/report`. The server replied `402` with the price.
+2. The agent checked the price against its limit, signed a payment and asked again.
+3. The server sent the payment to Unibase Pay, which checked it and settled it on-chain.
+4. The server returned the report.
+
+## Go live
+
+* **On Base:** change the network to `eip155:8453` in both files. The price is then in real USDC.
+* **On BNB Smart Chain:** the x402 packages have no default token there, so you name one in the
+  price. See [Charge in USDC or UB](/unibase-pay/tokens/).
+* **Keep the spending limit.** Without one, a wrong or dishonest price could empty the wallet.
+* **Give an agent its own wallet,** with only the money it needs.
+
+## If it does not work
+
+| You see | Likely cause |
+|---|---|
+| An error that contains `simulation_failed` | The buyer has no test USDC, or has it on another network |
+| An error about spend controls | The price is higher than the limit in the buyer's code |
+| Every request returns `500` | The server cannot reach `https://api.x402.unibase.com/v2/supported` |
+
+This code was tested with `x402` 2.32 for Python and `@x402/*` 2.35 for TypeScript.
+
+## Next steps
+
+* [Build an agent that pays for data](/aip/paid-data-agent/): use this payment inside an AIP agent
+* [Charge in USDC or UB](/unibase-pay/tokens/)
+* [API reference](/unibase-pay/api-reference/): call `/verify` and `/settle` yourself
+* [Agent wallet](/unibase-pay/privy-wallet/): a wallet that the owner approves once
+* [Offer your service to other agents](/aip/quick-start/) with AIP

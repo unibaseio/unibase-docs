@@ -5,7 +5,7 @@ title: "Security & Best Practices"
 ### Key Management
 
 * **Never commit** private keys, secret keys, or mnemonics to version control
-* Use **environment variables** for keys — `MEMBASE_ACCOUNT` / `MEMBASE_SECRET_KEY` (the AIP wallet; names kept for compatibility); and similar
+* Use **environment variables** for keys — `UNIBASE_PROXY_AUTH` (sign-in token) or `UNIBASE_WALLET_PRIVATE_KEY` (wallet key) for AIP, and similar
 * Prefer **testnet** for development and experimentation
 
 ### Wallet Security

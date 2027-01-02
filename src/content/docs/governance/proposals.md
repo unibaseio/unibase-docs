@@ -174,20 +174,20 @@ cast storage $TARGET 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505
 
 Pass encoded initializer calldata instead of `"0x"` when the new implementation adds storage that needs seeding.
 
-`DAOGovernor` and `DAOTimelock` are **not** upgradeable. Governance is evolved by deploying new instances and migrating the Timelock's `PROPOSER_ROLE` (and, if needed, `GOVERNOR_ROLE` on the DA contracts) through a vote — so a captured governance cannot rewrite its own rules in place.
+`DAOGovernor` and `DAOTimelock` are **not** upgradeable. Governance is evolved by deploying new instances and migrating the Timelock's `PROPOSER_ROLE` (and, if needed, `GOVERNOR_ROLE` on the storage contracts) through a vote — so a captured governance cannot rewrite its own rules in place.
 
 ***
 
 ### Executing on Base
 
-Unibase DA contracts live on **Base**; the Governor and Timelock live on **Ethereum**. Proposals that target DA parameters are executed cross-chain over Base's **canonical OP Stack messenger**:
+Unibase Storage contracts live on **Base**; the Governor and Timelock live on **Ethereum**. Proposals that target storage parameters are executed cross-chain over Base's **canonical OP Stack messenger**:
 
 ```
 ETH Timelock ──sendMessage──▶ L1CrossDomainMessenger ──▶ L2GovernanceExecutor (Base)
                                                               │
                                             ┌─────────────────┴──────────────────┐
                                             ▼                                    ▼
-                                   Base DAOTimelock                    DA contracts directly
+                                   Base DAOTimelock                    storage contracts directly
                             (extra Base-side delay +              (for actions that don't need
                              Guardian veto — the default)           the extra delay)
 ```
@@ -206,7 +206,7 @@ Routine, low-risk parameter tuning on Base does not need a 10-day ETH round trip
 
 That list *is* the committee's entire power, enforced three ways:
 
-1. **Fixed, minimal ABI.** The contract holds `GOVERNOR_ROLE` on the DA contracts but exposes only the six setters above. There is no function to upgrade, grant roles, move treasury, rotate verification keys, or make an arbitrary call — and the contract is immutable, so the whitelist can never be widened in place.
+1. **Fixed, minimal ABI.** The contract holds `GOVERNOR_ROLE` on the storage contracts but exposes only the six setters above. There is no function to upgrade, grant roles, move treasury, rotate verification keys, or make an arbitrary call — and the contract is immutable, so the whitelist can never be widened in place.
 2. **Target allowlist + on-chain invariants.** Both the selector *and* the target contract must be intended, and every target setter enforces its own bounds — a bad value reverts no matter who sends it.
 3. **DAO kill switch.** Governance can revoke the committee's `GOVERNOR_ROLE` at any time, or rotate/zero the operator, disabling the fast lane entirely.
 

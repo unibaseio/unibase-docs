@@ -24,14 +24,14 @@ The path is deliberately boring: **lock UB → get vUB voting power → signal o
 
 **In scope:**
 
-* **DA protocol parameters** — node minimum stake, slashing penalties, proof timing, challenge windows, epoch length
+* **Storage network parameters** — node minimum stake, slashing penalties, proof timing, challenge windows, epoch length
 * **Staking economics** — lock durations, the boost curve, the cooldown, the reward asset
 * **Contract upgrades** — any UUPS implementation behind the protocol proxies
 * **Roles and the safety apparatus** — who holds `GOVERNOR_ROLE`, who sits on the Guardian council, whether the `ParamCommittee` fast lane exists at all
 
 **Not in scope:**
 
-* **Your data.** Governance cannot read, move, or delete anything stored on Unibase DA, and cannot touch keys or encrypted memory.
+* **Your data.** Governance cannot read, move, or delete anything stored on Unibase Storage, and cannot touch keys or encrypted memory.
 * **Individual balances.** There is no function to mint, seize, or freeze a specific holder's UB or vUB.
 * **Application-layer products.** AIP and Unibase Pay are not governed by this system today.
 
@@ -77,10 +77,10 @@ DAOTimelock ──[2-day delay: anyone can inspect, Guardian can cancel]──�
    ├──▶ Ethereum-side targets (governance contracts, roles)
    └──▶ Base-side targets: canonical OP Stack L1→L2 message
             ▼
-        L2GovernanceExecutor (Base) ──▶ Base Timelock ──▶ DA contracts
+        L2GovernanceExecutor (Base) ──▶ Base Timelock ──▶ storage contracts
 ```
 
-Unibase DA settles on **Base**, but governance authority lives on **Ethereum**. The two are connected by Base's **native rollup messenger** — not a third-party bridge — so a cross-chain parameter change inherits Ethereum + OP Stack security rather than a bridge committee's.
+Unibase Storage settles on **Base**, but governance authority lives on **Ethereum**. The two are connected by Base's **native rollup messenger** — not a third-party bridge — so a cross-chain parameter change inherits Ethereum + OP Stack security rather than a bridge committee's.
 
 ***
 
@@ -159,4 +159,4 @@ Pick the level of involvement you actually have time for:
 * [Staking & vUB](/governance/staking/) — lock UB, pick a duration, delegate, unstake
 * [Governance Process](/governance/process/) — RFC → Temperature Check → on-chain vote *(draft)*
 * [Proposals & Execution](/governance/proposals/) — proposal lifecycle, governed parameters, `cast` recipes
-* [Unibase DA Architecture](/unibase-da/components/) — what these parameters actually control
+* [Unibase Storage Architecture](/unibase-storage/architecture/) — what these parameters actually control

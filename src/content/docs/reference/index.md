@@ -8,8 +8,8 @@ Central reference for SDKs, APIs, and tools.
 
 | Resource | Description |
 |----------|-------------|
-| [SDK](/reference/sdk/) | AIP and Unibase DA SDK links and usage |
-| [Integrations](/reference/integrations/) | MCP, BitAgent, ElizaOS, Virtuals, Swarms |
+| [SDK](/reference/sdk/) | AIP and Unibase Storage SDK links and usage |
+| [Integrations](/reference/integrations/) | A2A, x402 and agent skills |
 | [Hub](/reference/hub/) | Memory Hub — upload, download, sync |
 | [API Reference](/reference/api-reference/) | Consolidated API endpoints |
 | [Networks](/reference/networks/) | Supported networks, RPC, Explorers |

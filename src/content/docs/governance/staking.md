@@ -6,7 +6,7 @@ Lock **UB** in the `VUB` contract to mint **vUB** — vote-escrowed UB. vUB is y
 
 > **There is no reward stream today.** Locking UB pays no yield. The contract supports rewards, and the sections below describe how they would work if one is ever funded.
 
-> This is *governance* staking. It is separate from **node staking**, where DA storage nodes bond UB against slashing — see [DA Architecture](/unibase-da/components/). Node stake earns storage rewards and carries slashing risk; vUB carries no slashing risk.
+> This is *governance* staking. It is separate from **node staking**, where storage nodes bond UB against slashing — see [Storage architecture](/unibase-storage/architecture/). Node stake earns storage rewards and carries slashing risk; vUB carries no slashing risk.
 
 ***
 

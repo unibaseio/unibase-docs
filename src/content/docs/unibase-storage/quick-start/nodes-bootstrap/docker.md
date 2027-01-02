@@ -2,7 +2,7 @@
 title: "Docker"
 ---
 
-Each DA node role has its own image in [`unibase/da`](https://hub.docker.com/r/unibase/da) on Docker Hub (linux/amd64):
+Each storage node role has its own image in [`unibase/da`](https://hub.docker.com/r/unibase/da) on Docker Hub (linux/amd64):
 
 | Role | Image | Port |
 |------|-------|------|
@@ -11,7 +11,7 @@ Each DA node role has its own image in [`unibase/da`](https://hub.docker.com/r/u
 | Validator | `unibase/da:validator-latest` | 8085 |
 | Hub | `unibase/da:hub-latest` | 8080 |
 
-Pinned versions are tagged `<role>-<version>`, e.g. `unibase/da:store-0.1.38`. The images run on the base-sepolia testnet and talk to the [testnet gateway](/unibase-da/quick-start/nodes-bootstrap/#gateway-server) by default.
+Pinned versions are tagged `<role>-<version>`, e.g. `unibase/da:store-0.1.38`. The images run on the base-sepolia testnet and talk to the [testnet gateway](/unibase-storage/quick-start/nodes-bootstrap/#gateway-server) by default.
 
 ### First start
 

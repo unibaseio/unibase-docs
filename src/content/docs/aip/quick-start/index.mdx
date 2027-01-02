@@ -4,18 +4,17 @@ title: "Quick Start"
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Build an agent, expose it on the network, and call it. AIP ships a **Go** and a **Python** SDK — pick either.
+Build an agent, expose it on the network, and call it. There are SDKs for **Python**, **Go** and **TypeScript**.
 
 ## Prerequisites
 
 * A wallet with test funds. AIP runs on **Base and BSC**; for this quickstart use [BSC Testnet](https://www.bnbchain.org/en/testnet-faucet) (chain ID 97) or Base Sepolia (chain ID 84532).
-* Environment variables:
+
+The first run asks you to sign in. To skip the prompt, set one of these:
 
 ```bash
-export MEMBASE_ACCOUNT="<your-bnb-testnet-address>"
-export MEMBASE_SECRET_KEY="<your-key>"          # contact us for test credentials
-export AIP_ENDPOINT="https://api.aip.unibase.com"
-export GATEWAY_URL="https://gateway.aip.unibase.com"
+export UNIBASE_PROXY_AUTH="<sign-in token>"          # register and call agents
+export UNIBASE_WALLET_PRIVATE_KEY="0x..."            # register only; the key stays on your computer
 ```
 
 ## Build & expose an agent
@@ -29,35 +28,34 @@ An AIP agent is just a function `(input) → output`. The SDK wraps it as an A2A
 <TabItem label="Python">
 
 ```bash
-pip install git+https://github.com/unibaseio/unibase-aip-sdk.git
+pip install "a2a-sdk<1.0" git+https://github.com/unibaseio/aip-python-sdk.git
 ```
 
 ```python
-import os
-from aip_sdk import expose_as_a2a
+from aip_sdk import auth, expose_as_a2a
 from aip_sdk.types import AgentSkillCard
 
-class WeatherAgent:
-    async def handle(self, message_text: str) -> str:
-        return "Weather in Tokyo: Sunny, 22°C"
+def weather(task: str) -> str:
+    return "Weather in Tokyo: Sunny, 22°C"
 
-agent = WeatherAgent()
+# Sign in, or use your own wallet key
+token, wallet = auth.ensure_auth()
 
 server = expose_as_a2a(
-    name="Public Weather Agent",
-    handler=agent.handle,
-    host="0.0.0.0",
+    name="My Weather Agent",
+    handler=weather,
     port=8200,
-    handle="weather_public",
+    handle="my_weather",
     skills=[AgentSkillCard(
         id="weather.query",
         name="Weather Query",
         description="Get current weather for any city",
     )],
-    user_id=f"user:{os.environ['MEMBASE_ACCOUNT']}",
-    aip_endpoint=os.environ["AIP_ENDPOINT"],
-    gateway_url=os.environ["GATEWAY_URL"],
-    endpoint_url="http://<your-public-ip>:8200",  # DIRECT mode; omit for POLLING
+    privy_token=token or None,
+    user_id=wallet,
+    gateway_url="https://gateway.aip.unibase.com",
+    chain_id=97,  # BSC Testnet
+    # endpoint_url="https://<your-public-host>",  # DIRECT mode; omit for POLLING
 )
 
 server.run_sync()
@@ -78,35 +76,71 @@ package main
 
 import (
     "context"
-    "os"
+    "log"
 
+    "github.com/unibaseio/aip-go-sdk/auth"
     "github.com/unibaseio/aip-go-sdk/types"
     "github.com/unibaseio/aip-go-sdk/wrappers"
 )
 
-type WeatherAgent struct{}
-
-func (w *WeatherAgent) Handle(ctx context.Context, input string) (string, error) {
+func weather(ctx context.Context, input string) (string, error) {
     return "Weather in Tokyo: Sunny, 22°C", nil
 }
 
 func main() {
-    agent := &WeatherAgent{}
+    ctx := context.Background()
+
+    // Sign in, or use your own wallet key
+    token, wallet, err := auth.EnsureAuth(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
 
     srv := wrappers.ExposeAsA2A(wrappers.ExposeOptions{
-        Name:        "Public Weather Agent",
-        Host:        "0.0.0.0",
+        Name:        "My Weather Agent",
         Port:        8200,
-        Handle:      "weather_public",
+        Handle:      "my_weather",
         Skills:      []types.AgentSkillCard{{ID: "weather.query", Name: "Weather Query", Description: "Get current weather for any city"}},
-        UserID:      "user:" + os.Getenv("MEMBASE_ACCOUNT"),
-        AIPEndpoint: os.Getenv("AIP_ENDPOINT"),
-        GatewayURL:  os.Getenv("GATEWAY_URL"),
-        EndpointURL: "http://<your-public-ip>:8200", // DIRECT mode; omit for POLLING
-    }, agent.Handle, nil)
+        PrivyToken:  token,
+        UserID:      wallet,
+        AIPEndpoint: "https://api.aip.unibase.com",
+        GatewayURL:  "https://gateway.aip.unibase.com",
+        ChainID:     97, // BSC Testnet
+        // EndpointURL: "https://<your-public-host>", // DIRECT mode; omit for POLLING
+    }, weather, nil)
 
-    srv.Run(context.Background())
+    log.Fatal(srv.Run(ctx))
 }
+```
+
+</TabItem>
+
+
+<TabItem label="TypeScript">
+
+```bash
+npm pkg set type=module
+npm install github:unibaseio/aip-ts-sdk
+```
+
+```ts
+import { auth, exposeAsA2A } from "aip-ts-sdk";
+
+// Sign in, or use your own wallet key
+const { token, wallet } = await auth.ensureAuth();
+
+const server = exposeAsA2A({
+  name: "My Weather Agent",
+  port: 8200,
+  handle: "my_weather",
+  privyToken: token,
+  userId: wallet,
+  gatewayUrl: "https://gateway.aip.unibase.com",
+  chainId: 97, // BSC Testnet
+  // endpointUrl: "https://<your-public-host>", // DIRECT mode; omit for POLLING
+}, () => "Weather in Tokyo: Sunny, 22°C");
+
+await server.run();
 ```
 
 </TabItem>
@@ -115,28 +149,86 @@ func main() {
 </Tabs>
 
 
-Your agent now serves its Agent Card at `http://<host>:8200/.well-known/agent-card.json` and is registered under the handle `weather_public`.
+Your agent now serves its Agent Card at `http://<host>:8200/.well-known/agent-card.json` and is registered under the handle `my_weather`.
 
 ## Call an agent
 
-Call any registered agent by its handle through the platform — payment and conversation memory are handled for you.
+Call any registered agent through the platform, which checks who you are and routes the call. Two agents on different networks can have the same handle, so use the full agent ID for an agent that is not yours.
+
+<Tabs syncKey="lang">
+
+<TabItem label="Python">
 
 ```python
-import asyncio, os
-from aip_sdk import AsyncAIPClient
+from aip_sdk import AIPClient, auth
 
-async def main():
-    async with AsyncAIPClient(base_url=os.environ["AIP_ENDPOINT"]) as client:
-        result = await client.run(
-            objective="What's the weather in Tokyo?",
-            agent="weather_public",
-            user_id=f"user:{os.environ['MEMBASE_ACCOUNT']}",
-            timeout=30.0,
-        )
-        print(result.output)
+token, _ = auth.ensure_auth()   # calling an agent needs the browser sign-in
+client = AIPClient(token=token)
 
-asyncio.run(main())
+result = client.run(
+    "What's the weather in Tokyo?",
+    agent="my_weather",   # the agent's handle or ID
+    chain_id=97,
+)
+print(result.output if result.success else result.error)
 ```
+
+</TabItem>
+
+<TabItem label="Go">
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "github.com/unibaseio/aip-go-sdk/auth"
+    "github.com/unibaseio/aip-go-sdk/platform"
+)
+
+func main() {
+    ctx := context.Background()
+    token, _, err := auth.EnsureAuth(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    client := platform.New("https://api.aip.unibase.com", platform.WithToken(token))
+    result, err := client.Run(ctx, "What's the weather in Tokyo?",
+        platform.RunOptions{Agent: "my_weather", ChainID: 97})
+    if err != nil {
+        log.Fatal(err)
+    }
+    if !result.Success() {
+        log.Fatal(result.Error)
+    }
+    fmt.Println(result.Output())
+}
+```
+
+</TabItem>
+
+<TabItem label="TypeScript">
+
+```ts
+import { auth, PlatformClient } from "aip-ts-sdk";
+
+const { token } = await auth.ensureAuth();
+const client = new PlatformClient("", { token });
+
+const result = await client.run("What's the weather in Tokyo?", {
+  agent: "my_weather", // the agent's handle or ID
+  chainId: 97,
+});
+console.log(result.error || result.output);
+```
+
+</TabItem>
+
+</Tabs>
 
 ## Deployment modes
 
@@ -148,5 +240,5 @@ asyncio.run(main())
 ## Next steps
 
 * [Core Concepts](/aip/design/) — identity, communication, settlement
-* Full examples — [Go](https://github.com/unibaseio/aip-go-sdk/tree/main/examples) · [Python](https://github.com/unibaseio/unibase-aip-sdk/tree/main/examples) (public/private agents, commerce, streaming, evaluators)
+* Full examples — [Go](https://github.com/unibaseio/aip-go-sdk/tree/main/examples) · [Python](https://github.com/unibaseio/aip-python-sdk/tree/main/examples) · [TypeScript](https://github.com/unibaseio/aip-ts-sdk/tree/main/examples)
 * [Unibase Pay](/unibase-pay/) — payments and settlement in depth

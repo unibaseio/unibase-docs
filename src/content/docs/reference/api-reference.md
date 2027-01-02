@@ -6,9 +6,9 @@ Where the programmable surface of each module lives. Most integration is through
 
 | Module | Primary interface | Reference |
 |--------|-------------------|-----------|
-| **AIP** | Python SDK (`unibase-aip-sdk`) + Go (`aip-go-sdk`) | [SDK](/reference/sdk/) · [AIP docs](/aip/) |
+| **AIP** | Python, Go and TypeScript SDKs, or HTTP | [SDK](/reference/sdk/) · [AIP API Reference](/aip/api-reference/) |
 | **Unibase Pay** | HTTP API (x402) — see below | [Pay API Reference](/unibase-pay/api-reference/) |
-| **Unibase DA** | Go SDK + Hub HTTP — see below | [SDK](/reference/sdk/) · [DA docs](/unibase-da/) |
+| **Unibase Storage** | Go SDK + Hub HTTP — see below | [SDK](/reference/sdk/) · [Storage docs](/unibase-storage/) |
 
 ### Unibase Pay (x402)
 
@@ -20,9 +20,9 @@ path under `/v1` returns 404.
 | POST | `/verify` | Check a payment payload without settling it |
 | POST | `/settle` | Settle a payment on-chain |
 | GET | `/supported` | Scheme and network pairs served |
+| GET | `/health` | Returns `{"status": "ok"}` when the service is up |
 
-`/verify` and `/settle` are POST only. There is no `/health` endpoint — use
-`GET /supported` as a liveness probe.
+`/verify` and `/settle` are POST only.
 
 See the [Unibase Pay API Reference](/unibase-pay/api-reference/) for request/response details.
 

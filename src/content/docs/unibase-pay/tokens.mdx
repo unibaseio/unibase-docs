@@ -1,0 +1,163 @@
+---
+title: "Charge in USDC or UB"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+USDC is the default. You can also charge in UB, or in another ERC-20 token.
+
+| Network | Token | Address | Decimals | What the payer does first |
+|---|---|---|---|---|
+| Base | USDC | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | 6 | Nothing |
+| Ethereum | USDC | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` | 6 | Nothing |
+| BNB Smart Chain | USDC | `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` | 18 | Approves the token once |
+| BNB Smart Chain | UB | `0x40b8129B786D766267A7a118cF8C07E31CDB6Fde` | 18 | Approves the token once |
+| Base | UB | `0x51d9eEF6d49E2782f99D43F659d4f0cB493C28CC` | 18 | Approves the token once |
+
+## USDC on Base and Ethereum
+
+Write the price in dollars, such as `$0.01`. The payment is then in USDC, and the payer only
+signs. [Take your first payment](/unibase-pay/quick-start/) is a full example.
+
+## UB, and USDC on BNB Smart Chain
+
+These tokens use Permit2, a contract that moves tokens after a signature. Start from the code in
+[Take your first payment](/unibase-pay/quick-start/), set the network to `eip155:56`, and make
+three changes. The example charges 1 UB.
+
+### 1. The seller names the token
+
+Replace the routes in the server:
+
+<Tabs syncKey="lang">
+
+<TabItem label="Python">
+
+```python
+routes = {
+    "GET /report": {
+        "accepts": {
+            "scheme": "exact",
+            "price": {
+                "amount": "1000000000000000000",  # 1 UB, which has 18 decimals
+                "asset": "0x40b8129B786D766267A7a118cF8C07E31CDB6Fde",
+                "extra": {"assetTransferMethod": "permit2"},
+            },
+            "network": NETWORK,
+            "payTo": PAY_TO,
+        },
+        "description": "A short market report",
+    }
+}
+```
+
+</TabItem>
+
+<TabItem label="TypeScript">
+
+```js
+'GET /report': {
+  accepts: {
+    scheme: 'exact',
+    price: {
+      amount: '1000000000000000000', // 1 UB, which has 18 decimals
+      asset: '0x40b8129B786D766267A7a118cF8C07E31CDB6Fde',
+      extra: { assetTransferMethod: 'permit2' },
+    },
+    network: NETWORK,
+    payTo: PAY_TO,
+  },
+  description: 'A short market report',
+},
+```
+
+</TabItem>
+
+</Tabs>
+
+`amount` is in the token's smallest unit. For USDC on BNB Smart Chain, change `asset`. It has 18
+decimals there, and 6 on Base.
+
+### 2. The buyer allows the token
+
+The x402 packages refuse a token they do not know. Replace the spending limit in the buyer:
+
+<Tabs syncKey="lang">
+
+<TabItem label="Python">
+
+```python
+client.set_spend_controls({
+    "allowed_assets": [{
+        "network": "eip155:56",
+        "asset": "0x40b8129B786D766267A7a118cF8C07E31CDB6Fde",
+        "max_amount_per_payment": "2000000000000000000",  # never pay more than 2 UB
+    }],
+})
+```
+
+</TabItem>
+
+<TabItem label="TypeScript">
+
+```js
+client.setSpendControls({
+  allowedAssets: [
+    {
+      network: 'eip155:56',
+      asset: '0x40b8129B786D766267A7a118cF8C07E31CDB6Fde',
+      maxAmountPerPayment: '2000000000000000000', // never pay more than 2 UB
+    },
+  ],
+});
+```
+
+</TabItem>
+
+</Tabs>
+
+### 3. The buyer approves the token once
+
+This is a normal transaction, so the buyer needs a little BNB for gas. Every payment after it is
+only a signature.
+
+```python title="approve.py"
+import os
+from web3 import Web3
+
+TOKEN = "0x40b8129B786D766267A7a118cF8C07E31CDB6Fde"    # UB on BNB Smart Chain
+PERMIT2 = "0x000000000022D473030F116dDEE9F6B43aC78BA3"  # the same on every network
+LIMIT = 100 * 10**18                                    # 100 UB in total
+
+w3 = Web3(Web3.HTTPProvider("https://bsc-dataseed.bnbchain.org"))
+buyer = w3.eth.account.from_key(os.environ["BUYER_PRIVATE_KEY"])
+token = w3.eth.contract(TOKEN, abi=[{
+    "name": "approve", "type": "function", "stateMutability": "nonpayable",
+    "inputs": [{"name": "spender", "type": "address"}, {"name": "amount", "type": "uint256"}],
+    "outputs": [{"name": "", "type": "bool"}],
+}])
+
+tx = token.functions.approve(PERMIT2, LIMIT).build_transaction({
+    "from": buyer.address,
+    "nonce": w3.eth.get_transaction_count(buyer.address),
+})
+sent = w3.eth.send_raw_transaction(buyer.sign_transaction(tx).raw_transaction)
+print("Approved:", w3.eth.wait_for_transaction_receipt(sent).status == 1)
+```
+
+```bash
+pip install web3
+python approve.py
+```
+
+The approval covers 100 UB in total. Run it again when that is used up.
+
+## If it does not work
+
+| You see | Likely cause |
+|---|---|
+| `permit2_simulation_failed` | The buyer has not approved the token, the approval is used up, or the buyer has too little of the token |
+| `only default assets or entries in spend_controls.allowed_assets are allowed` | The buyer has not listed this token, or listed it for another network |
+
+This code was tested on a local test network, with the Permit2 contracts copied from BNB Smart
+Chain. Try it with a small amount first.
