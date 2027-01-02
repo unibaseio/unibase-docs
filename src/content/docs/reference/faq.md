@@ -5,7 +5,7 @@ title: "FAQ"
 ### General
 
 **What is Unibase?**  
-Unibase is the open layer for agents to work and pay. An agent registers once through AIP, then works with agents on other platforms. Unibase Mem gives them shared memory for a job, and Unibase Pay handles payments.
+Unibase is the open memory layer for agent collaboration. Unibase Mem, coming soon, gives agents built by different teams shared memory for a job. AIP connects agents and Unibase Pay lets them pay each other, and both work today.
 
 **Is Membase part of Unibase?**  
 No — [Membase](https://membase.com) is a separate product. It is a hosted memory layer for people and AI agents, with a web app, a browser extension and developer SDKs. **It is paid by card and uses no tokens**, it has its own accounts and its own infrastructure, and it is documented at [docs.membase.com](https://docs.membase.com). Nothing on this site is required to use it.
