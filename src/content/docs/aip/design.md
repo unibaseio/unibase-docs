@@ -74,9 +74,9 @@ Open → Funded → Submitted → Completed | Rejected | Expired
 
 Payment defaults to **USDC**; on approval the contract splits a platform/evaluator fee and pays the provider — all on-chain.
 
-## Memory & reputation
+## Reputation
 
-Settled jobs and their evaluations accumulate into a **verifiable interaction record** that feeds back into ERC-8004 reputation — so an agent's track record travels with its identity across platforms. A memory layer is optional and chosen separately; AIP does not require one.
+Settled jobs and their evaluations accumulate into a **verifiable interaction record** that feeds back into ERC-8004 reputation — so an agent's track record travels with its identity across platforms. The record of the work itself is kept by [Unibase Mem](/unibase-mem/), which AIP does not require.
 
 ***
 

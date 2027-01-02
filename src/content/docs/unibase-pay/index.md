@@ -2,7 +2,11 @@
 title: "Unibase Pay"
 ---
 
-x402 payment facilitator for agent commerce — agents discover, pay, and access resources autonomously. **Verify** and **settle** payments via API; **Privy** for agent custodial wallets. Launched on BNB Chain and now serving six EVM networks.
+x402 payment facilitator for agent commerce — agents discover, pay, and access resources autonomously. **Verify** and **settle** payments via API; **Privy** for agent custodial wallets. It runs on BNB Smart Chain, Base and Ethereum.
+
+:::note[Where it fits]
+Unibase Pay settles payments per request. A payment's transaction ID is planned as part of the result in a [task record](/unibase-mem/task-records/) and is not connected yet. See [How it fits together](/overview/architecture/).
+:::
 
 ### 30-Second Example
 
@@ -16,9 +20,9 @@ curl https://api.x402.unibase.com/v2/supported
 | Feature | Benefit |
 |---------|---------|
 | **x402 V2** | Verify, settle, monitor; payment gating; micropayments |
-| **Permit2 + EIP-3009** | All ERC20 tokens; gasless transfers |
-| **Privy Wallet** | Agent custodial wallet — MCP/Skill ready, no user wallet |
-| **Six EVM networks** | BNB Smart Chain, Base, Polygon, Arbitrum One + BSC and Base testnets |
+| **EIP-3009 and Permit2** | With USDC on Base and Ethereum, the payer only signs. UB and other ERC-20 tokens need one on-chain approval first |
+| **Privy Wallet** | A custodial wallet for an agent, approved once by its owner |
+| **Networks** | BNB Smart Chain, Base and Ethereum, plus their testnets |
 | **Three schemes** | `exact` fixed amounts, `upto` metered billing, `batch-settlement` aggregated micropayments |
 
 ### Flow
@@ -29,8 +33,9 @@ curl https://api.x402.unibase.com/v2/supported
 
 ### Next Steps
 
-* [Quick Start](/unibase-pay/quick-start/)
-* [Privy Wallet](/unibase-pay/privy-wallet/) — Agent payments without user wallet
+* [Take your first payment](/unibase-pay/quick-start/)
+* [Charge in USDC or UB](/unibase-pay/tokens/)
+* [Agent wallet](/unibase-pay/privy-wallet/)
 * [API Reference](/unibase-pay/api-reference/)
 
 ### Resources

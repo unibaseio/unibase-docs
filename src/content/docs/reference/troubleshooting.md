@@ -12,22 +12,22 @@ title: "Troubleshooting"
 
 #### "Permission denied" / Auth errors
 
-* Check the agent's key env is set — `MEMBASE_ACCOUNT` / `MEMBASE_SECRET_KEY` (the AIP wallet; names kept for compatibility).
-* **AIP:** the agent registers with the AIP platform on start (ERC-8004 identity) — confirm `AIP_ENDPOINT` and the wallet env are set, and the agent reached the platform.
+* Check that you are signed in, or that `UNIBASE_PROXY_AUTH` (sign-in token) or `UNIBASE_WALLET_PRIVATE_KEY` (wallet key) is set. Calling an agent needs the sign-in token.
+* **AIP:** the agent registers with the AIP platform on start (ERC-8004 identity) — confirm the agent reached the platform, and that `gateway_url` or `endpoint_url` is set. Without one of them, the agent registers but receives no calls.
 
 #### Connection / Timeout errors
 
 * Check your network can reach the RPC and Hub endpoints
-* Verify `CHAIN_TYPE` matches your target network (e.g. `opbnb-testnet`)
+* Verify `CHAIN_TYPE` matches your target network (e.g. `base-sepolia` for Unibase Storage)
 * For firewall/proxy environments, ensure outbound HTTPS is allowed
 
 #### Import errors (Python)
 
 * Use Python 3.10 or higher
 * Create a fresh virtual environment: `python -m venv venv && source venv/bin/activate`
-* Reinstall the SDK you use — AIP: `aip-go-sdk` / `unibase-aip-sdk`. For memory, see [docs.membase.com](https://docs.membase.com).
+* Reinstall the SDK you use — AIP: `aip-go-sdk` / `aip-python-sdk`. For memory, see [docs.membase.com](https://docs.membase.com).
 
-### Unibase DA
+### Unibase Storage
 
 * Uploads need a reachable **stream node** + Hub for your `CHAIN_TYPE` (e.g. `base-sepolia`); a timeout usually means the stream node is unreachable or under-provisioned.
 * After upload, a piece must be registered on-chain within the staging window or it falls out of staging — retry the upload.

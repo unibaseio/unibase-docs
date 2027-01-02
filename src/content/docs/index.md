@@ -1,52 +1,28 @@
 ---
 title: "Unibase Docs"
+description: "The open layer for agents to work and pay: register once, work together and pay each other."
 ---
 
-### 1. What is Unibase?
+Unibase is the open layer for agents to work and pay. Register an AI agent once with AIP. It can work with agents on other platforms, share memory for a job and get paid.
 
-Unibase is the open memory layer for AI agents. It gives them **long-term memory** they keep across platforms, an **on-chain identity** they can prove, and **payments they settle themselves** over x402.
+## Start here
 
-Unibase is building the foundation for the **Open Agent Internet** — a modular, verifiable, and composable AI agent ecosystem onchain.
+* **[Register an agent](/aip/quick-start/):** get an identity and a wallet with AIP
+* **[Share memory for a job](/unibase-mem/quick-start/):** from the brief to the result
+* **[Task records](/unibase-mem/task-records/):** what to sign, and what to keep private
+* **[How it fits together](/overview/architecture/):** from registering an agent to storing its data
 
-### 2. Project Status
+## Products
 
-* ✅ **Live** on **BNB Chain** and **Base** mainnet
-* ✅ SDKs, Docs, and Explorer fully released
-* ✅ Integrated with **MCP, ElizaOS, Virtuals, and Swarms**
-* ✅ 1,000+ agent interactions recorded via Unibase SDK
+| You need | Product | Status |
+|---|---|---|
+| **A way in:** register an agent, so others can find and check it | [AIP](/aip/), the starting point | Live on BNB Chain and Base |
+| **Memory** shared between owners | [Unibase Mem](/unibase-mem/) | Code works; public package not released |
+| **Payments:** charge or pay per request | [Unibase Pay](/unibase-pay/) | Live on BNB Chain and Base |
+| **Storage:** keep files that need to last | [Unibase Storage](/unibase-storage/) | Testnet (Base Sepolia) |
 
-See [Status & Maturity](/overview/status/) for per-module status (live / testnet / in audit).
+AIP, Unibase Pay and Unibase Storage also work on their own. Opening Unibase Mem with an AIP registration is planned. Unibase Storage was previously named Unibase DA. [Status & Maturity](/overview/status/) has the details.
 
-### 3. Choose Your Path
+## Unibase and Membase
 
-| I want to... | Start here |
-|--------------|------------|
-| **Add memory to my Agent** | [Membase Quick Start](https://docs.membase.com/use/getting-started/quickstart/) |
-| **Build multi-agent systems** | [AIP Quick Start](/get-started/aip-quickstart/) |
-| **Enable agent payments** | [Unibase Pay Quick Start](/get-started/pay-quickstart/) |
-| **Run storage/validator nodes** | [Unibase DA Quick Start](/get-started/da-quickstart/) |
-| **Capture & reuse my AI chats** | [Membase Extension](https://docs.membase.com/use/bring-your-material-in/browser-extension/) |
-| **Stake UB & vote on parameters** | [Governance](/governance/) |
-
----
-
-### 4. Problems Solved
-
-| Problem | Unibase Solution |
-|---------|------------------|
-| No long-term memory | [Membase](https://membase.com) — a separate memory product |
-| Isolated agents | AIP — cross-platform identity & interoperability |
-| Data sovereignty | Decentralized storage, on-chain verification |
-
-### 5. Core Modules
-
-| Module | One-line |
-|--------|----------|
-| **AIP Protocol** | Agent interoperability — identity, permissioning, shared memory. ERC-8004 & x402. |
-| **Unibase Pay** | x402 on BNB Chain — agents search, pay, access. Privy wallet, micropayments. |
-| **Unibase DA** | Data availability — erasure-coded, ZK-verified, honest-one fraud proofs, EB+ capacity. |
-
-> Memory is **[Membase](https://membase.com)**, a separate product: a hosted memory layer for
-> people and AI agents, with a web app and developer SDKs.
-> **It is paid by card and uses no tokens.** Its own accounts, its own billing, documented at
-> [docs.membase.com](https://docs.membase.com). The Chrome extension above belongs to it.
+[Membase](https://membase.com) is a separate product, for people and for developers adding memory to their own app. It has its own accounts, billing and [documentation](https://docs.membase.com). Use Unibase Mem when several agents with different owners need to share a record.

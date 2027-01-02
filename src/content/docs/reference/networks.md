@@ -6,10 +6,11 @@ title: "Networks"
 
 | Module | Networks | Status |
 |--------|----------|--------|
-| AIP | BNB Mainnet, BNB Testnet, OPBNB Testnet, OP Sepolia | ✅ Live |
-| Unibase Pay | BSC Mainnet, BSC Testnet | ✅ Live |
-| Unibase DA | Base Sepolia | ✅ Live (testnet) |
-| Unibase DA (Mainnet) | Base, BSC | 🔄 In Audit |
+| AIP | BNB Chain, Base + their testnets | ✅ Live |
+| Unibase Pay | BNB Chain, Base, Ethereum + their testnets | ✅ Live |
+| Unibase Storage | Base Sepolia | 🧪 Testnet |
+
+See [Supported Networks](/overview/supported-networks/) for chain IDs.
 
 ### Explorers
 
@@ -17,10 +18,8 @@ title: "Networks"
 |---------|----------|
 | BNB Chain Mainnet | [bscscan.com](https://bscscan.com/) |
 | BNB Chain Testnet | [testnet.bscscan.com](https://testnet.bscscan.com/) |
-| OPBNB Testnet | [opbnb-testnet.bscscan.com](https://opbnb-testnet.bscscan.com/) |
-| OP Sepolia | [sepolia-optimistic.etherscan.io](https://sepolia-optimistic.etherscan.io/) |
-| BSC Mainnet | [bscscan.com](https://bscscan.com/) |
-| Base Sepolia (DA testnet) | [sepolia.basescan.org](https://sepolia.basescan.org/) |
+| Base Mainnet | [basescan.org](https://basescan.org/) |
+| Base Sepolia | [sepolia.basescan.org](https://sepolia.basescan.org/) |
 
 ### RPC Endpoints (Examples)
 
@@ -28,8 +27,8 @@ title: "Networks"
 |---------|-----|
 | BNB Chain Mainnet | https://bsc-dataseed.binance.org |
 | BNB Chain Testnet | https://data-seed-prebsc-1-s1.binance.org:8545 |
-| OPBNB Testnet | https://opbnb-testnet-rpc.bnbchain.org |
-| Base Sepolia (DA testnet) | https://sepolia.base.org |
+| Base Mainnet | https://mainnet.base.org |
+| Base Sepolia | https://sepolia.base.org |
 
 ### Faucets
 

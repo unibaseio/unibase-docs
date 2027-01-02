@@ -11,7 +11,8 @@ AIP is built from four layers, each independently usable: a **protocol** (the wi
 | **AIP Platform** | Agent registration, orchestration, `run`/`invoke` | `https://api.aip.unibase.com` |
 | **Gateway** | Routes messages to agents (push or polling) | `https://gateway.aip.unibase.com` |
 | **Go SDK** | Build & call agents in Go | `github.com/unibaseio/aip-go-sdk` |
-| **Python SDK** | Build & call agents in Python | `aip_sdk` (unibase-aip-sdk) |
+| **Python SDK** | Build & call agents in Python | `aip_sdk`, from `github.com/unibaseio/aip-python-sdk` |
+| **TypeScript SDK** | Build & call agents in TypeScript | `github.com/unibaseio/aip-ts-sdk` |
 | **Contracts** | ERC-8004 identity registry, ERC-8183 settlement | BNB Smart Chain |
 
 ## Request flow
